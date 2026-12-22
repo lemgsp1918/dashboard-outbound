@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-22T15:46:00-03:00",
+  "atualizado_em": "2026-12-22T16:41:52-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3703": "2026-12-02", "3710": "2026-11-30"},
@@ -15,15 +15,15 @@
       ["Total de Dias", 9, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 6, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 22, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 30, "Itens em progresso"],
-      ["Concluído (qtd.)", 40, "Itens finalizados na sprint"],
+      ["Em Andamento (qtd.)", 29, "Itens em progresso"],
+      ["Concluído (qtd.)", 41, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 210.57, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "55,6%", "Calculado automaticamente"],
       ["Total de Itens", 92, "Soma automática"],
       ["% A Fazer", "23,9%", "Calculado automaticamente"],
-      ["% Em Andamento", "32,6%", "Calculado automaticamente"],
-      ["% Concluído", "43,5%", "Calculado automaticamente"],
+      ["% Em Andamento", "31,5%", "Calculado automaticamente"],
+      ["% Concluído", "44,6%", "Calculado automaticamente"],
       ["% Horas Utilizadas", "65,0%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
@@ -292,9 +292,9 @@
       [4218, "DRT-01 · [NT 2026.010] DANFE: valores comerciais com IBS, CBS e IS", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 3, 4.25, 0, "", "2026-12-11 09:40", "2026-12-16 11:02", "", "2026-12-16", "2026-12-22 14:29", ""],
       [4219, "DANFE: monofásico", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 2, 3.5, 0, "", "2026-12-11 09:40", "2026-12-17 08:53", "", "2026-12-16", "2026-12-22 14:29", ""],
       [4220, "DRT-03 · [NT 2026.010] DANFE: IS Ad Rem no item", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 1, 3.67, 0, "", "2026-12-11 09:41", "2026-12-17 09:11", "", "2026-12-16", "2026-12-22 14:29", ""],
-      [4264, "[São Jose do Norte/RS] Implementar Layout", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 1534, "", "", "", "", "2026-12-14 15:08", "2026-12-14 15:08", "", "2026-12-16", "2026-12-21 16:36", ""],
+      [4264, "[São Jose do Norte/RS] Implementar Layout", "Product Backlog Item", "Done", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 1534, "", "", "", "", "2026-12-14 15:08", "2026-12-14 15:08", "2026-12-22 16:38", "2026-12-16", "2026-12-22 16:38", ""],
       [4265, "[São Jose do Norte/RS] análise tecnica", "Task", "Done", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4264, 2, 2, "", "", "2026-12-14 15:09", "2026-12-15 10:05", "2026-12-15 11:40", "2026-12-16", "2026-12-15 11:40", ""],
-      [4266, "[São Jose do Norte/RS] Implementar Layout", "Task", "Revisão Técnica", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4264, "", 3, "", "", "2026-12-14 15:09", "2026-12-15 11:40", "", "2026-12-16", "2026-12-22 13:31", ""],
+      [4266, "[São Jose do Norte/RS] Implementar Layout", "Task", "Done", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4264, "", 3, "", "", "2026-12-14 15:09", "2026-12-15 11:40", "2026-12-22 16:38", "2026-12-16", "2026-12-22 16:38", ""],
       [4267, "[Vargem Bonita/SC] Implementar layout", "Product Backlog Item", "Done", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 201, "", "", "", "", "2026-12-14 15:17", "2026-12-14 15:22", "2026-12-22 11:06", "2026-12-16", "2026-12-22 11:06", ""],
       [4268, "[Vargem Bonita/SC] análise tecnica", "Task", "Done", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4267, "", 1, "", "", "2026-12-14 15:17", "2026-12-14 16:05", "2026-12-14 16:10", "2026-12-16", "2026-12-14 16:10", ""],
       [4269, "[Vargem Bonita/SC] Implementar layout", "Task", "Done", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4267, "", 2, "", "", "2026-12-14 15:17", "2026-12-14 16:10", "2026-12-21 16:19", "2026-12-16", "2026-12-21 16:19", ""],
@@ -360,7 +360,7 @@
       [4478, "[DCe] Implementar Consulta protocolo", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 864, "", "", "", "", "2026-12-21 09:42", "2026-12-21 09:54", "", "2026-12-21", "2026-12-21 09:54", ""],
       [4479, "Implementar Consulta protocolo", "Task", "To Do", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 4478, "", "", "", "", "2026-12-21 09:42", "", "", "2026-12-21", "2026-12-21 09:42", ""],
       [4480, "[Angra dos Reis/RJ] Adequação de layout", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", "", "", "", "", "", "2026-12-21 09:57", "2026-12-21 10:56", "", "2026-12-21", "2026-12-21 14:07", ""],
-      [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Revisão Técnica", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", "", "", "", "2026-12-21 10:45", "2026-12-21 16:28", "", "2026-12-21", "2026-12-22 11:57", ""]
+      [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Revisão Técnica", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", "", "", "", "2026-12-21 10:45", "2026-12-21 16:28", "", "2026-12-21", "2026-12-22 16:36", ""]
     ],
     "Dependencias": [
       ["Grupo", "ID A", "Relação", "ID B"],
@@ -414,7 +414,7 @@
       ["Data", "Sprint", "Estimado (h)", "Concluído (h)", "Restante (h)", "Itens no Escopo", "Itens Concluídos"],
       ["2026-12-16", "VOUT.26.12.2", 283, 129.32, 173.25, 34, 1],
       ["2026-12-17", "VOUT.26.12.2", 296, 145.4, 173.67, 38, 1],
-      ["2026-12-22", "VOUT.26.12.2", 300.5, 210.57, 118.08, 41, 4]
+      ["2026-12-22", "VOUT.26.12.2", 300.5, 210.57, 118.08, 41, 5]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
