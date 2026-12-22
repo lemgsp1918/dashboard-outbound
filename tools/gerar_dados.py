@@ -62,6 +62,8 @@ def soma(linhas, col):
 def ler_lote(caminho):
     """Lê a saída bruta de uma ferramenta MCP, ignorando as linhas de aviso antes e depois do JSON."""
     texto = open(caminho, encoding="utf-8").read()
+    if re.match(r'\s*\[\s*\{\s*"type":\s*"text"', texto):  # na nuvem a saída vem embrulhada em blocos de texto
+        texto = "\n".join(p.get("text", "") for p in json.loads(texto))
     m = re.search(r"^\[", texto, re.M)
     if not m:
         raise Erro(f"{caminho}: não encontrei a lista de itens")
