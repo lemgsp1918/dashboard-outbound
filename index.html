@@ -1628,9 +1628,11 @@ if(btnAtualizarProdutoEl){ btnAtualizarProdutoEl.addEventListener('click', atual
 const featuresStatusFilterEl = document.getElementById('featuresStatusFilter');
 if(featuresStatusFilterEl){ featuresStatusFilterEl.addEventListener('change', applyFeaturesFilter); }
 
-// Carrega tudo ao abrir a página.
-atualizarBase(true);
-atualizarIndicadoresProduto(true);
+// Carrega tudo ao abrir a página, depois que todos os scripts abaixo estiverem prontos.
+document.addEventListener('DOMContentLoaded', function(){
+  atualizarBase(true);
+  atualizarIndicadoresProduto(true);
+});
 
 </script>
 <!--AFI-START--><script>
