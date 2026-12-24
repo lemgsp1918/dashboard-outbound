@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-24T10:08:53-03:00",
+  "atualizado_em": "2026-12-24T11:08:53-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3710": "2026-11-30", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -317,7 +317,7 @@
       [4296, "[NT 2025.002 v1.60] outbound: campos novos no XML da NF-e e da NFC-e", "Task", "Revisão Técnica", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 4.0, 6.0, 0.0, "Backend", "2026-12-14 18:26", "2026-12-17 10:57", "", "2026-12-14 18:26", "2026-12-23 14:27", "", "", "2026-12-22 12:02", "", "", ""],
       [4297, "[NT 2025.002 v1.60] enxoval: campos novos no outbound-types", "Task", "Done", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 1.0, 2.0, "", "Backend", "2026-12-14 18:27", "2026-12-17 18:47", "2026-12-21 11:02", "2026-12-14 18:27", "2026-12-22 22:01", "", "", "2026-12-21 11:02", "", "", ""],
       [4298, "[NT 2025.002 v1.60] nfe-service: campos novos no XML da emissão", "Task", "Revisão Técnica", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 3.0, 6.0, 0.0, "Backend", "2026-12-14 18:27", "2026-12-22 12:02", "", "2026-12-14 18:27", "2026-12-23 14:27", "", "", "2026-12-22 19:42", "", "", ""],
-      [4299, "[NT 2025.002 v1.60] document-service: débito 09, emitente e Swagger", "Task", "Em andamento", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 2.0, "", 2.0, "Backend", "2026-12-14 18:28", "2026-12-22 19:42", "", "2026-12-14 18:28", "2026-12-22 22:01", "", "", "2026-12-22 19:42", "", "", ""],
+      [4299, "[NT 2025.002 v1.60] document-service: débito 09, emitente e Swagger", "Task", "Em andamento", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 2.0, "", 2.0, "Backend", "2026-12-14 18:28", "2026-12-22 19:42", "", "2026-12-14 18:28", "2026-12-24 10:35", "", "", "2026-12-22 19:42", "", "", ""],
       [4300, "Analisar Rotas bulks a implementar", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 3266, 4.0, 4.0, "", "Backend", "2026-12-14 18:45", "2026-12-22 09:52", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-22 09:52", "", "", ""],
       [4301, "[Mig Lambdas] 1 Migrar dfe-webhook-service", "Product Backlog Item", "Pronta para Sprint", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 492, "", "", "", "", "2026-12-14 19:24", "2026-12-14 19:40", "", "2026-12-16", "2026-12-17 16:09", "", "", "2026-12-14 19:40", 1999998001.0, "", ""],
       [4302, "[Mig Lambdas] 2 - Migrar dfe-conversion-service", "Product Backlog Item", "Pronta para Sprint", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 492, "", "", "", "", "2026-12-14 19:24", "2026-12-14 19:40", "", "2026-12-16", "2026-12-17 16:09", "", "", "2026-12-14 19:40", 1999998285.0, "", ""],
