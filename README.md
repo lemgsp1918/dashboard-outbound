@@ -8,7 +8,7 @@ Azure DevOps → rotina do Claude → dados.json (este repositório) → dashboa
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | A dashboard. Lê `dados.json` ao abrir e nos botões "Atualizar". |
+| `index.html` | A dashboard. Lê `dados.json` ao abrir e nos botões "Recarregar dados" e "Atualizar indicadores". |
 | `dados.json` | Dados atuais, histórico e data da última atualização. Gerado; não edite à mão. |
 | `tools/gerar_dados.py` | Calcula os indicadores e grava `dados.json`. Só usa a biblioteca padrão do Python 3.9+. |
 
@@ -31,7 +31,7 @@ O GitHub Pages leva cerca de um minuto para publicar.
 ## Valores informados por pessoas
 
 Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotina, que o grava pela chave `manuais`:
-Cycle Time, Lead Time, Indicadores de Produto, progresso das features, Capacidade, Alertas_Status, Config
+Cycle Time, Lead Time, Indicadores de Produto, progresso das features, Motivo do Carry-over, Capacidade, Alertas_Status, Config
 (limites e feriados) e Horas Planejadas (sem valor informado, uma sprint nova começa com a soma das estimativas).
 
 ```json
@@ -41,6 +41,8 @@ Cycle Time, Lead Time, Indicadores de Produto, progresso das features, Capacidad
 ## Regras
 
 - O histórico (Snapshots, Velocity, Cycle Time, Lead Time) vem do `dados.json` anterior. Não apague o arquivo.
+- Sprints Anteriores (carry-over) é calculado na virada, comparando com o `dados.json` anterior.
+- Dias em Config > Feriados não contam como dia útil. O campo `folgas_time` do `entrada.json` acrescenta os days off do time.
 - Dia útil sem execução fica sem ponto no burndown: a medição de um dia passado não é recriada.
 - O repositório é público. O gerador remove e-mails e recusa gravar se sobrar algum; termos a esconder vão em `ocultar`.
 - Para testar no computador: `python -m http.server` e abra `http://localhost:8000`.

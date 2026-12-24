@@ -13,10 +13,12 @@ entrada.json (caminhos relativos à pasta do próprio entrada.json):
   "ids": [ids na ordem da query da sprint],
   "itens": ["lote1.txt", ...],           saída bruta de wit_work_item get_batch (com ou sem cabeçalho)
   "impedimentos": [ids],                 itens da sprint com Custom.Impedimento = True
+  "folgas_time": ["AAAA-MM-DD"],         days off do time na sprint; sem o campo, valem os da última leitura (opcional)
   "impedidos_desde": {"id": "AAAA-MM-DD"},                                     (opcional)
   "indicadores": {"Bugs": 0, ...},       contagens das Shared Queries; omita a que falhar
   "features": ["features.txt"],          saída bruta de get_batch das features já listadas (opcional)
   "ocultar": ["Nome de cliente"],        termos trocados por [cliente] nos títulos (opcional)
+  "motivos_carryover": {"10012": "Dependência"},   motivo por ID; texto vazio apaga (opcional)
   "manuais": {"CycleTime": {"Dez": [54]}, "Sprint": {"Horas Planejadas": [324]}}  (opcional)
 }
 """
@@ -37,12 +39,14 @@ MANUAIS = {"Sprint", "Velocity", "CycleTime", "LeadTime", "Indicadores de Produt
            "Capacidade", "Alertas_Status"}
 CAB_ITENS = ["ID", "Título", "Tipo", "Estado", "Responsável", "Equipe", "Sprint", "ID Pai", "Estimativa Original (h)",
              "Trabalho Concluído (h)", "Trabalho Restante (h)", "Atividade", "Data Criação", "Data Início",
-             "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link"]
+             "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link", "Acordo da Sprint",
+             "Data Mudança de Estado", "Prioridade", "Sprints Anteriores", "Motivo do Carry-over"]
 OUTROS = ["Impedimentos Fora da Sprint", "Bugs", "Em Refinamento", "Aguardando Homologação", "Aguardando Deploy PRD"]
 TIPOS_TRABALHO = {"task", "bug", "bug api"}
 A_FAZER = {"to do"}
 ANDAMENTO = {"em andamento", "revisão técnica", "em testes técnicos"}
 CONCLUIDO = {"done", "concluído", "removed"}
+ENCERRADO = CONCLUIDO | {"removido"}  # não gera carry-over
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -104,6 +108,15 @@ def mapa(linhas):
     return {l[0]: l[1] for l in linhas[1:] if l and l[0] != ""}
 
 
+def sprints_anteriores(velho, atual):
+    """Na virada, acrescenta a sprint anterior aos itens que não foram encerrados nela."""
+    if not velho:
+        return ""
+    if velho[6] == atual or velho[3].lower() in ENCERRADO:
+        return velho[21]
+    return "; ".join(x for x in (velho[21], velho[6]) if x)
+
+
 def aplicar_manuais(abas, manuais):
     for aba, linhas in manuais.items():
         if aba not in MANUAIS:
@@ -135,6 +148,18 @@ def gerar(ent, ant, base="."):
     ini, fim = date.fromisoformat(it["startDate"][:10]), date.fromisoformat(it["finishDate"][:10])
     cfg = mapa(abas["Config"])
     feriados = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(cfg.get("Feriados", ""))))
+    # Days off do time (ADO) entram em Feriados. Guarda-se quais vieram do ADO para que um day off cancelado saia
+    # da lista sem apagar os feriados cadastrados pelo dono nem os days off de sprints anteriores.
+    folgas = set(ant.get("folgas_time", []))
+    if "folgas_time" in ent:
+        desta = {f for f in folgas if ini.isoformat() <= f <= fim.isoformat()}
+        feriados -= desta
+        novas = set(ent["folgas_time"]) - feriados
+        folgas = (folgas - desta) | novas
+        feriados |= novas
+        for l in abas["Config"][1:]:
+            if l[0] == "Feriados":
+                l[1] = ";".join(sorted(feriados))
     uteis = dias_uteis(ini, fim, feriados)
     for l in abas["Config"][1:]:
         if l[0] == "Data início da sprint":
@@ -149,7 +174,11 @@ def gerar(ent, ant, base="."):
     faltam = [i for i in ids if i not in brutos]
     if faltam:
         raise Erro(f"itens não lidos do ADO: {faltam}")
-    antes = {l[0]: l for l in abas["Itens"][1:]}
+    antes = {l[0]: l + [""] * (len(CAB_ITENS) - len(l)) for l in abas["Itens"][1:]}
+    motivos = ent.get("motivos_carryover", {})
+    estranhos = set(motivos) - {str(i) for i in ids}
+    if estranhos:
+        raise Erro(f"motivos_carryover com itens fora da sprint: {sorted(estranhos)}")
     itens = []
     for i in ids:
         f = brutos[i]
@@ -166,7 +195,10 @@ def gerar(ent, ant, base="."):
             data_hora(f.get("Microsoft.VSTS.Common.ActivatedDate")), data_hora(f.get("Microsoft.VSTS.Common.ClosedDate")),
             # item já conhecido mantém a data; item novo entra no início da sprint ou, se posterior, na criação
             velho[15] if velho else max(criado[:10], ini.isoformat()),
-            data_hora(f.get("System.ChangedDate")), velho[17] if velho else ""])
+            data_hora(f.get("System.ChangedDate")), velho[17] if velho else "",
+            f.get("Custom.AcordodaSprint", ""), data_hora(f.get("Microsoft.VSTS.Common.StateChangeDate")),
+            f.get("Microsoft.VSTS.Common.BacklogPriority", ""), sprints_anteriores(velho, nome),
+            motivos.get(str(i), velho[22] if velho else "")])
     abas["Itens"] = [CAB_ITENS] + itens
 
     trabalho = [l for l in itens if l[2].lower() in TIPOS_TRABALHO]
@@ -178,7 +210,8 @@ def gerar(ent, ant, base="."):
 
     # ---- Snapshots (só em dia útil da sprint; uma linha por dia)
     if hoje in uteis:
-        linha = [hoje.isoformat(), nome, estimado, concluido, restante, len(pbis), sum(l[3] == "Done" for l in pbis)]
+        linha = [hoje.isoformat(), nome, estimado, concluido, restante, len(pbis),
+                 sum(l[3] == "Done" for l in pbis)]
         abas["Snapshots"] = [abas["Snapshots"][0]] + sorted(
             [l for l in abas["Snapshots"][1:] if (l[0], l[1]) != (linha[0], nome)] + [linha])
 
@@ -253,7 +286,7 @@ def gerar(ent, ant, base="."):
     novo_json = {
         "versao": 1, "atualizado_em": agora.isoformat(timespec="seconds"), "origem": "Azure DevOps (4TAX-OUTBOUND)",
         "nao_atualizados": sorted(set(OUTROS) - set(ent.get("indicadores", {}))) + ([] if feats else ["Features"]),
-        "impedidos_desde": desde, "abas": {a: abas[a] for a in ABAS}}
+        "impedidos_desde": desde, "folgas_time": sorted(folgas), "abas": {a: abas[a] for a in ABAS}}
     validar(novo_json, ant, ids)
     return novo_json
 
