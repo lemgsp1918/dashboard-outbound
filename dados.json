@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-24T13:08:53-03:00",
+  "atualizado_em": "2026-12-24T18:00:39-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3710": "2026-11-30", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -18,14 +18,14 @@
       ["A Fazer (qtd.)", 12, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 38, "Itens em progresso"],
       ["Concluído (qtd.)", 46, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 288.23, "Horas apontadas até o momento"],
+      ["Horas Trabalhadas", 290.23, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "87,5%", "Calculado automaticamente"],
       ["Total de Itens", 96, "Soma automática"],
       ["% A Fazer", "12,5%", "Calculado automaticamente"],
       ["% Em Andamento", "39,6%", "Calculado automaticamente"],
       ["% Concluído", "47,9%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "89,0%", "Calculado automaticamente"]
+      ["% Horas Utilizadas", "89,6%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -48,7 +48,7 @@
       ["D4", 161.7, "", ""],
       ["D5", 121.3, 118.08, -3.22],
       ["D6", 80.9, 104.25, 23.35],
-      ["D7", 40.4, 86.25, 45.85],
+      ["D7", 40.4, 86.08, 45.68],
       ["D8", 0.0, "", ""]
     ],
     "Velocity": [
@@ -57,7 +57,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 288.23, 0, 19.67, 307.9, "95%"]
+      ["VOUT.26.12.2", 324, 290.23, 0, 19.5, 309.73, "96%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -292,7 +292,7 @@
       [4194, "TDD - Análise Tecnica", "Task", "To Do", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4193, 4.0, "", 4.0, "Backend", "2026-12-09 15:12", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-09 15:12", "", "", ""],
       [4195, "TDD - Document Service -  Análise Técnica para Proteção de Documentos em Estado Final", "Task", "Revisão Técnica", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 6.0, 0.0, "Backend", "2026-12-09 15:17", "2026-12-21 10:53", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-21 16:09", "", "", ""],
       [4196, "TDD -  Análise Técnica para Adequação do dfe-engine ao outbound-transport", "Task", "Em Testes Técnicos", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 4.0, 2.0, "Backend", "2026-12-09 15:21", "2026-12-22 09:34", "", "2026-12-16", "2026-12-23 14:21", "", "", "2026-12-23 14:21", "", "", ""],
-      [4208, "Task 12 — Implantação em homolog", "Task", "Em andamento", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 3271, 6.0, 14.91, 0.17, "Backend", "2026-12-10 10:32", "2026-12-11 11:55", "", "2026-12-10 10:32", "2026-12-24 13:05", "", "", "2026-12-11 11:55", "", "", ""],
+      [4208, "Task 12 — Implantação em homolog", "Task", "Revisão Técnica", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 3271, 6.0, 16.91, 0.0, "Backend", "2026-12-10 10:32", "2026-12-11 11:55", "", "2026-12-10 10:32", "2026-12-24 14:48", "", "", "2026-12-24 14:47", "", "", ""],
       [4218, "DRT-01 · [NT 2026.010] DANFE: valores comerciais com IBS, CBS e IS", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 3.0, 4.25, 0.0, "Backend", "2026-12-11 09:40", "2026-12-16 11:02", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 08:45", "", "", ""],
       [4219, "DANFE: monofásico", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 2.0, 3.5, 0.0, "Backend", "2026-12-11 09:40", "2026-12-17 08:53", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 09:10", "", "", ""],
       [4220, "DRT-03 · [NT 2026.010] DANFE: IS Ad Rem no item", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 1.0, 3.67, 0.0, "Backend", "2026-12-11 09:41", "2026-12-17 09:11", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 09:32", "", "", ""],
@@ -309,10 +309,10 @@
       [4283, "Task 3 — Gravação no outbound-dfe-service", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4284, "Task 4 — Publicar e validar a gravação em develop e homolog", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4285, "Task 5 — Contratos e tratamento de texto no motor", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
-      [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-22 19:50", "", "", ""],
-      [4287, "Task 7 — Storage, processor, README e changeset", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
-      [4288, "Task 8 — Validação por XSD", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
-      [4289, "Task 9 — Publicar o motor e subir os serviços", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 7.0, "", 7.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-14 17:24", "", "", ""],
+      [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:57", "", "", "2026-12-22 19:50", "", "", ""],
+      [4287, "Task 7 — Storage, processor, README e changeset", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
+      [4288, "Task 8 — Validação por XSD", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
+      [4289, "Task 9 — Publicar o motor e subir os serviços", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 7.0, "", 7.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
       [4295, "[NT 2025.002 v1.60] lib: débito 09 e tipos dos campos novos", "Task", "Done", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 1.0, 3.0, "", "Backend", "2026-12-14 18:26", "2026-12-16 12:09", "2026-12-21 11:36", "2026-12-14 18:26", "2026-12-22 22:01", "", "", "2026-12-21 11:36", "", "", ""],
       [4296, "[NT 2025.002 v1.60] outbound: campos novos no XML da NF-e e da NFC-e", "Task", "Revisão Técnica", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 4.0, 6.0, 0.0, "Backend", "2026-12-14 18:26", "2026-12-17 10:57", "", "2026-12-14 18:26", "2026-12-23 14:27", "", "", "2026-12-22 12:02", "", "", ""],
       [4297, "[NT 2025.002 v1.60] enxoval: campos novos no outbound-types", "Task", "Done", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 1.0, 2.0, "", "Backend", "2026-12-14 18:27", "2026-12-17 18:47", "2026-12-21 11:02", "2026-12-14 18:27", "2026-12-22 22:01", "", "", "2026-12-21 11:02", "", "", ""],
@@ -424,7 +424,7 @@
       ["2026-12-17", "VOUT.26.12.2", 296, 145.4, 173.67, 38, 1],
       ["2026-12-22", "VOUT.26.12.2", 300.5, 210.57, 118.08, 41, 5],
       ["2026-12-23", "VOUT.26.12.2", 306.5, 231.4, 104.25, 41, 5],
-      ["2026-12-24", "VOUT.26.12.2", 506.5, 288.23, 86.25, 41, 6]
+      ["2026-12-24", "VOUT.26.12.2", 506.5, 290.23, 86.08, 41, 6]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
