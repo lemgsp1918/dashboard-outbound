@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-24T18:08:54-03:00",
+  "atualizado_em": "2026-12-25T13:58:05-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3710": "2026-11-30", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -29,16 +29,16 @@
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["2686", "[Caucaia/CE] Implementar Layout", 70],
-      ["2689", "[Caucaia/CE] Teste Técnico", 62],
-      ["3115", "Adequar Layout RT (Crixás-GO)", 48],
-      ["3100", "Adequar Layout RT (Formosa/GO)", 44],
-      ["3710", "Task 25 - Varredura e remoção das condicionais restantes", 24],
-      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 0],
-      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 0],
-      ["4319", "[dfe-webhook-service] Primitivas de entrega", 0],
-      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 0],
-      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 0]
+      ["2686", "[Caucaia/CE] Implementar Layout", 71],
+      ["2689", "[Caucaia/CE] Teste Técnico", 63],
+      ["3115", "Adequar Layout RT (Crixás-GO)", 49],
+      ["3100", "Adequar Layout RT (Formosa/GO)", 45],
+      ["3710", "Task 25 - Varredura e remoção das condicionais restantes", 25],
+      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 1],
+      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 1],
+      ["4319", "[dfe-webhook-service] Primitivas de entrega", 1],
+      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 1],
+      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 1]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
