@@ -822,7 +822,11 @@ table.features-table{table-layout:fixed;font-size:13.5px}
 table.features-table th{font:500 12.5px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--text-faint);padding:0 12px 10px;border-bottom:1px solid var(--border)}
 table.features-table th:nth-child(1){width:112px}
 table.features-table th:nth-child(3){width:190px}
-table.features-table th:nth-child(4){width:230px}
+table.features-table th:nth-child(4){width:160px}
+table.features-table th:nth-child(5){width:210px}
+table.features-table .ft-cards{color:var(--text-muted);font-variant-numeric:tabular-nums}
+table.features-table .ft-cards-m{display:none;font-size:12px;color:var(--text-faint)}
+table.features-table .ft-cards small{display:block;font-size:12px;color:var(--text-faint)}
 table.features-table td{padding:13px 12px;border-bottom:1px solid var(--border-soft);line-height:1.4}
 table.features-table tbody tr:hover td{background:var(--bg)}
 table.features-table .ft-title{font-weight:500}
@@ -849,7 +853,14 @@ footer{margin-top:48px;padding-top:18px;font-size:12.5px;color:var(--text-faint)
   .kpi-value{font-size:26px}
   .ef-seg{padding-left:8px;font-size:12px}
   .ef-scope{text-align:left}
-  table.features-table th:nth-child(4),table.features-table td:nth-child(4){display:none}
+  table.features-table th:nth-child(3),table.features-table td:nth-child(3),table.features-table th:nth-child(4),table.features-table td:nth-child(4){display:none}
+  table.features-table th:nth-child(1){width:72px}
+  table.features-table th:nth-child(5){width:92px}
+  table.features-table td,table.features-table th{padding-left:6px;padding-right:6px}
+  .ft-pct{text-align:left}
+  table.features-table .ft-cards-m{display:block}
+  .ft-progress{min-width:0}
+  .ft-progress .ft-bar-track{display:none}
 }
 
 .chart-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--text-faint);padding:0 24px}
@@ -1116,7 +1127,7 @@ tr.agover td{background:var(--red-dim)}
 
       <div class="section-label">Indicadores de produto</div>
       <div class="pulse-block" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:13px; color:var(--text-muted);">Indicadores de nível de produto, atualizados em cadência própria (mensal), independente da sprint ativa.</span>
+        <span style="font-size:13px; color:var(--text-muted);">Features lidas do Azure DevOps a cada atualização, independente da sprint ativa.</span>
         <div style="display:flex; align-items:center; gap:10px;">
           <span id="produtoAtualizadoEm" style="font-size:12.5px; color:var(--text-faint); font-weight:600;">Atualizado em —</span>
           <button class="btn-refresh" id="btnAtualizarProduto" style="padding:7px 12px; font-size:12px;" title="Recarregar os indicadores de produto">
@@ -1140,7 +1151,7 @@ tr.agover td{background:var(--red-dim)}
         <div class="card-head">
           <div>
             <div class="card-title">Backlog de Features</div>
-            <div class="card-desc">Status e progresso de implementação por feature</div>
+            <div class="card-desc">Completude de cada feature pelos cards filhos encerrados no Azure DevOps. Cards removidos não contam.</div>
           </div>
           <div class="features-filter">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
@@ -1152,7 +1163,7 @@ tr.agover td{background:var(--red-dim)}
         <div class="features-table-wrap">
           <table class="features-table" id="featuresTable">
             <thead>
-              <tr><th>ID</th><th>Título</th><th>Status</th><th>Progresso</th></tr>
+              <tr><th>ID</th><th>Título</th><th>Status</th><th>Cards encerrados</th><th>Completude</th></tr>
             </thead>
             <tbody id="featuresTableBody">
               <tr><td class="ft-id">—</td><td class="ft-title">Carregando…</td><td><span class="ft-status ft-status-backlog">—</span></td><td class="ft-progress"><div class="ft-bar-track"><div class="ft-bar-fill" style="width:0%"></div></div><span class="ft-pct">0%</span></td></tr>
@@ -1633,9 +1644,10 @@ function renderProdutoIndicadores(rows){
   const idxValor = header.indexOf('valor atual');
   const idxMeta = header.indexOf('meta');
   const idxUnidade = header.indexOf('unidade');
+  const idxDetalhe = header.indexOf('detalhe');
   const container = document.getElementById('produtoKpis');
   let cardsHtml = '';
-  let updatedAt = null;
+  const linhaManual = rows.find(function(r){ return r && normKeyProduto(String(r[0] || '')) === 'atualizado em'; });
 
   for(let i = 1; i < rows.length; i++){
     const r = rows[i];
@@ -1643,27 +1655,27 @@ function renderProdutoIndicadores(rows){
     const label = String(r[idxNome >= 0 ? idxNome : 0]).trim();
     if(!label) continue;
     if(normKeyProduto(label) === 'atualizado em'){
-      updatedAt = r[1];
       continue;
     }
     const valor = toNumber(r[idxValor >= 0 ? idxValor : 1]);
     const meta = idxMeta >= 0 ? toNumber(r[idxMeta]) : null;
     const unidade = (idxUnidade >= 0 && r[idxUnidade]) ? String(r[idxUnidade]).trim() : '';
     const isPercent = unidade === '%';
+    const detalhe = idxDetalhe >= 0 && r[idxDetalhe] ? escHtmlProduto(String(r[idxDetalhe]).trim()) : '';
     cardsHtml += '' +
       '<div class="kpi">' +
         '<div class="kpi-label">' + label + '</div>' +
-        '<div class="kpi-value">' + (valor != null ? valor : '—') + (unidade ? '<small>' + unidade + '</small>' : '') + '</div>' +
+        '<div class="kpi-value">' + (valor != null ? valor.toLocaleString('pt-BR') : '—') + (unidade ? '<small>' + unidade + '</small>' : '') + '</div>' +
         (meta != null ? '<div class="kpi-sub">Meta: ' + meta + unidade + '</div>' : '') +
+        (detalhe ? '<div class="kpi-sub">' + detalhe + '</div>' : '') +
+        (normKeyProduto(label) === 'features entregues no trimestre' && linhaManual && linhaManual[1] ? '<div class="kpi-sub">Informado em ' + escHtmlProduto(linhaManual[1]) + '</div>' : '') +
         (isPercent && valor != null ? '<div class="kpi-bar"><div style="width:' + Math.min(100, Math.max(0, valor)) + '%"></div></div>' : '') +
       '</div>';
   }
 
   if(cardsHtml) container.innerHTML = cardsHtml;
   const updSpan = document.getElementById('produtoAtualizadoEm');
-  if(updSpan && updatedAt){
-    updSpan.textContent = 'Atualizado em ' + String(updatedAt);
-  }
+  if(updSpan && dadosAtuais) updSpan.textContent = 'Atualizado em ' + new Date(dadosAtuais.atualizado_em).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'});
 }
 
 function escHtmlProduto(v){
@@ -1681,6 +1693,14 @@ function statusClassProduto(status){
 
 let featuresDataCache = [];
 
+// Cards filhos encerrados e quantos faltam, lidos do Azure DevOps.
+function cardsFeature(item){
+  if(item.total === null) return '–';
+  if(!item.total) return 'Sem cards';
+  const faltam = item.total - item.feitos;
+  return item.feitos + ' de ' + item.total + '<small>' + (faltam ? (faltam === 1 ? 'falta 1' : 'faltam ' + faltam) : 'todos encerrados') + '</small>';
+}
+
 function buildFeatureRowHtml(item){
   const idLabel = escHtmlProduto(item.id !== null ? item.id : '—');
   const idCell = item.link
@@ -1693,14 +1713,15 @@ function buildFeatureRowHtml(item){
     '<td class="ft-id">' + idCell + '</td>' +
     '<td class="ft-title">' + escHtmlProduto(item.titulo !== null ? item.titulo : '—') + '</td>' +
     '<td><span class="ft-status ' + statusClassProduto(item.status) + '">' + escHtmlProduto(item.status !== null ? item.status : '—') + '</span></td>' +
-    '<td class="ft-progress"><div class="ft-bar-track"><div class="ft-bar-fill" style="width:' + item.pct + '%"></div></div><span class="ft-pct">' + item.pct + '%</span></td>' +
+    '<td class="ft-cards">' + cardsFeature(item) + '</td>' +
+    '<td><div class="ft-progress"><div class="ft-bar-track"><div class="ft-bar-fill" style="width:' + (item.pct || 0) + '%"></div></div><span class="ft-pct">' + (item.pct === null ? '–' : item.pct + '%') + '</span></div>' + (item.total ? '<small class="ft-cards-m">' + item.feitos + ' de ' + item.total + '</small>' : '') + '</td>' +
   '</tr>';
 }
 
 function renderFeaturesTableBody(items){
   const tbody = document.getElementById('featuresTableBody');
   if(!tbody) return;
-  const emptyRow = '<tr><td colspan="4" style="text-align:center;color:var(--text-faint);padding:18px 0;">Nenhuma feature encontrada para o filtro selecionado.</td></tr>';
+  const emptyRow = '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:18px 0;">Nenhuma feature encontrada para o filtro selecionado.</td></tr>';
   tbody.innerHTML = items.map(buildFeatureRowHtml).join('') || emptyRow;
 }
 
@@ -1754,6 +1775,8 @@ function renderFeaturesTable(rows){
   const idxStatus = header.indexOf('status');
   const idxProgresso = header.indexOf('progresso');
   const idxLink = header.indexOf('link');
+  const idxFeitos = header.indexOf('cards encerrados');
+  const idxTotal = header.indexOf('cards total');
   const items = [];
 
   for(let i = 1; i < rows.length; i++){
@@ -1766,13 +1789,14 @@ function renderFeaturesTable(rows){
     if(!String(statusRaw||'').trim() && (idxProgresso < 0 || r[idxProgresso] === '' || r[idxProgresso] == null)) continue;
     const link = idxLink >= 0 && r[idxLink] ? String(r[idxLink]).trim() : '';
     let pct = idxProgresso >= 0 ? toNumber(r[idxProgresso]) : null;
-    if(pct === null) pct = 0;
-    pct = Math.min(100, Math.max(0, pct));
+    if(pct !== null) pct = Math.min(100, Math.max(0, pct));
     items.push({
       id: (id !== undefined && id !== null && id !== '') ? id : null,
       titulo: (titulo !== undefined && titulo !== null && titulo !== '') ? titulo : null,
       status: (statusRaw !== undefined && statusRaw !== null && String(statusRaw).trim() !== '') ? String(statusRaw).trim() : null,
       pct: pct,
+      feitos: idxFeitos >= 0 ? toNumber(r[idxFeitos]) : null,
+      total: idxTotal >= 0 ? toNumber(r[idxTotal]) : null,
       link: link || null,
     });
   }
