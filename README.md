@@ -31,7 +31,7 @@ O GitHub Pages leva cerca de um minuto para publicar.
 ## Valores informados por pessoas
 
 Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotina, que o grava pela chave `manuais`:
-Cycle Time, Lead Time, meta de Features Entregues no Trimestre, Motivo do Carry-over, Capacidade, Alertas_Status, Config
+Cycle Time e Lead Time até dez/2026, meta de Features Entregues no Trimestre, Motivo do Carry-over, Capacidade, Alertas_Status, Config
 (limites e feriados) e Horas Planejadas (sem valor informado, uma sprint nova começa com a soma das estimativas).
 
 ```json
@@ -50,3 +50,7 @@ Cycle Time, Lead Time, meta de Features Entregues no Trimestre, Motivo do Carry-
 ## Features (aba Produto)
 
 A atualização de hora em hora lê as Features da área do time e os cards filhos diretos. Completude da Feature = cards encerrados ÷ cards filhos, sem os removidos. Completude total = Features concluídas ÷ total. Entregues no trimestre = concluídas com data de conclusão no trimestre atual. Só a meta é informada à mão.
+
+## Cycle Time e Lead Time
+
+Desde jan/2027, a atualização de hora em hora calcula a média, em dias corridos, dos cards de fluxo (User Story, Product Backlog Item, US Front, Demand) da área do time encerrados no mês. Lead Time: da criação ao encerramento. Cycle Time: da ativação ao encerramento. Mês com menos de 5 cards fica sem valor; dia com mais de 50 encerramentos é arrumação do board e não conta. A página mostra os últimos 12 meses.

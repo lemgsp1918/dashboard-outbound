@@ -1102,7 +1102,7 @@ tr.agover td{background:var(--red-dim)}
         <div class="card-head">
           <div>
             <div class="card-title">Cycle Time</div>
-            <div class="card-desc">Tempo médio "em andamento" até concluído</div>
+            <div class="card-desc">Tempo médio "em andamento" até concluído. Até dez/26, valor informado; desde jan/27, calculado do Azure DevOps</div>
           </div>
           <div class="card-metric"><div class="v"><span id="cycleTimeMedia">–</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
         </div>
@@ -1113,7 +1113,7 @@ tr.agover td{background:var(--red-dim)}
         <div class="card-head">
           <div>
             <div class="card-title">Lead Time</div>
-            <div class="card-desc">Tempo médio da criação até a entrega</div>
+            <div class="card-desc">Tempo médio da criação até a entrega. Até dez/26, valor informado; desde jan/27, calculado do Azure DevOps</div>
           </div>
           <div class="card-metric"><div class="v"><span id="leadTimeMedia">–</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
         </div>
@@ -1588,8 +1588,12 @@ async function atualizarBase(silencioso){
       document.getElementById('velocityMedia').textContent = Math.round(media);
     }
 
+    // Últimos 12 meses; os rótulos antigos, sem ano, são de 2026.
+    const ultimosMeses = linhas => linhas.slice(1).filter(r => toNumber(r[1]) != null && isPt(r)).slice(-12)
+      .map(r => [String(r[0]).includes('/') ? r[0] : r[0] + '/26', r[1]]);
+
     // ---------- Cycle Time ----------
-    const ctItems = ctRows.slice(1).filter(r => toNumber(r[1]) != null);
+    const ctItems = ultimosMeses(ctRows);
     if(charts.cycleTime && ctItems.length){
       charts.cycleTime.data.labels = ctItems.filter(isPt).map(r => r[0]);
       charts.cycleTime.data.datasets[0].data = ctItems.filter(isPt).map(r => toNumber(r[1]));
@@ -1598,7 +1602,7 @@ async function atualizarBase(silencioso){
     }
 
     // ---------- Lead Time ----------
-    const ltItems = ltRows.slice(1).filter(r => toNumber(r[1]) != null);
+    const ltItems = ultimosMeses(ltRows);
     if(charts.leadTime && ltItems.length){
       charts.leadTime.data.labels = ltItems.filter(isPt).map(r => r[0]);
       charts.leadTime.data.datasets[0].data = ltItems.filter(isPt).map(r => toNumber(r[1]));
