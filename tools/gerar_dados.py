@@ -74,6 +74,23 @@ def ler_lote(caminho):
     return {w["id"]: w["fields"] for w in json.JSONDecoder().raw_decode(texto[m.start():])[0]}
 
 
+def ler_capacidade(caminho, uteis, horas_dia):
+    """Capacidade do ADO: horas por dia viram % da jornada da Config; ausência em feriado não conta de novo."""
+    texto = open(caminho, encoding="utf-8").read()
+    if re.match(r'\s*\[\s*\{\s*"type":\s*"text"', texto):
+        texto = "\n".join(p.get("text", "") for p in json.loads(texto))
+    m = re.search(r"^\{", texto, re.M)
+    if not m:
+        raise Erro(f"{caminho}: não encontrei a capacidade do time")
+    linhas = []
+    for p in json.JSONDecoder().raw_decode(texto[m.start():])[0]["teamMembers"]:
+        horas = sum(a.get("capacityPerDay") or 0 for a in p.get("activities", []))
+        fora = {d for o in p.get("daysOff", []) for d in uteis
+                if o["start"][:10] <= d.isoformat() <= o["end"][:10]}
+        linhas.append([p["teamMember"]["displayName"], r2(horas / horas_dia * 100), len(fora)])  # 0 h fica como 0%
+    return sorted(linhas)
+
+
 def ler_lotes(base, nomes):
     itens = {}
     for n in nomes:
@@ -275,6 +292,11 @@ def gerar(ent, ant, base="."):
         raise Erro(f"indicadores desconhecidos: {sorted(estranhos)}")
     out.update(ent.get("indicadores", {}))
     abas["Outros Indicadores"] = [["Campo", "Valor"]] + [[k, out[k]] for k in OUTROS]
+
+    # ---- Capacidade: vem do ADO quando lida; só contam as ausências que ainda vão acontecer
+    if ent.get("capacidade"):
+        abas["Capacidade"] = [abas["Capacidade"][0]] + ler_capacidade(
+            os.path.join(base, ent["capacidade"]), [d for d in uteis if d > hoje], float(cfg["Horas por dia por pessoa"]))
 
     # ---- Features: título e status vêm do ADO; o progresso é mantido
     feats = ler_lotes(base, ent.get("features", []))
