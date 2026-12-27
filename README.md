@@ -58,3 +58,7 @@ Desde jan/2027, a atualização de hora em hora calcula a média, em dias corrid
 ## Capacidade
 
 Vem da Capacity da sprint atual no Azure DevOps: horas por dia viram % da jornada da Config, e só contam as ausências futuras. Quem não está na Capacity é tratado como 100% disponível.
+
+## Dependências
+
+Vêm dos vínculos Predecessor/Sucessor do Azure DevOps com ao menos um card na sprint atual; "Relacionado" não entra. Card de fora da sprint só aparece enquanto está aberto e não gera alerta.
