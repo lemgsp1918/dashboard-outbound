@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-28T12:20:06-03:00",
+  "atualizado_em": "2026-12-28T13:41:23-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3710": "2026-11-30", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -15,17 +15,17 @@
       ["Dia Atual", 8, "Dia corrido dentro da sprint"],
       ["Total de Dias", 8, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 10, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 7, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 39, "Itens em progresso"],
-      ["Concluído (qtd.)", 51, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 294.73, "Horas apontadas até o momento"],
+      ["A Fazer (qtd.)", 5, "Itens no status To Do"],
+      ["Em Andamento (qtd.)", 40, "Itens em progresso"],
+      ["Concluído (qtd.)", 52, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 295.4, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 97, "Soma automática"],
-      ["% A Fazer", "7,2%", "Calculado automaticamente"],
-      ["% Em Andamento", "40,2%", "Calculado automaticamente"],
-      ["% Concluído", "52,6%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "91,0%", "Calculado automaticamente"]
+      ["% A Fazer", "5,2%", "Calculado automaticamente"],
+      ["% Em Andamento", "41,2%", "Calculado automaticamente"],
+      ["% Concluído", "53,6%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "91,2%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -49,7 +49,7 @@
       ["D5", 121.3, 118.08, -3.22],
       ["D6", 80.9, 104.25, 23.35],
       ["D7", 40.4, 86.08, 45.68],
-      ["D8", 0.0, 87, 87]
+      ["D8", 0.0, 78.33, 78.33]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -57,7 +57,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 294.73, 0, 36, 330.73, "102%"]
+      ["VOUT.26.12.2", 324, 295.4, 0, 39.33, 334.73, "103%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -85,14 +85,14 @@
       ["Campo", "Valor"],
       ["Impedimentos Fora da Sprint", 15],
       ["Bugs", 0],
-      ["Em Refinamento", 9],
+      ["Em Refinamento", 10],
       ["Aguardando Homologação", 122],
       ["Aguardando Deploy PRD", 57]
     ],
     "Indicadores de Produto": [
       ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
       ["Total de Features", 143, "", "", "26 concluídas, 117 em aberto"],
-      ["Percentual de Completude de Features", 18.2, 100, "%", "26 de 143 Features concluídas. Cards encerrados: 281 de 523"],
+      ["Percentual de Completude de Features", 18.2, 100, "%", "26 de 143 Features concluídas. Cards encerrados: 281 de 524"],
       ["Features Entregues no Trimestre", 9, 3, "itens", "4º trimestre de 2026 (out. a dez.)"]
     ],
     "Features": [
@@ -239,7 +239,7 @@
       [4163, "[NF-e/NFC-e] NT 2026.011 v1.0 - Implementação dos Eventos RTC", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4163/?view=edit", 0, 1],
       [4165, "[NFe] NT 2025.002 v1.60 - Reforma Tributária (IBS/CBS/IS", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4165/?view=edit", 0, 1],
       [4503, "Implementar DANFE Simplificado Tipo 2 — NT 2026.003", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4503/?view=edit", 0, 1],
-      [4579, "[XML SEFAZ] Registrar e disponibilizar XML individual de eventos da NF-e", "New", "", "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4579/?view=edit", 0, 0]
+      [4579, "[XML SEFAZ] Registrar e disponibilizar XML individual de eventos da NF-e", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4579/?view=edit", 0, 1]
     ],
     "Itens": [
       ["ID", "Título", "Tipo", "Estado", "Responsável", "Equipe", "Sprint", "ID Pai", "Estimativa Original (h)", "Trabalho Concluído (h)", "Trabalho Restante (h)", "Atividade", "Data Criação", "Data Início", "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link", "Acordo da Sprint", "Data Mudança de Estado", "Prioridade", "Sprints Anteriores", "Motivo do Carry-over"],
@@ -300,7 +300,7 @@
       [4168, "[NFe] NT 2025.002 v1.60 - Reforma Tributária (IBS/CBS/IS)", "Product Backlog Item", "Aguardando Validação HOM", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 4165, "", "", "", "", "2026-12-08 18:59", "2026-12-08 19:00", "", "2026-12-08 18:59", "2026-12-28 12:09", "", "", "2026-12-28 12:09", 1999996581.0, "", ""],
       [4169, "TDD - Análise Tecnica", "Task", "Done", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 2.0, "", "", "Backend", "2026-12-08 19:00", "2026-12-11 09:42", "2026-12-14 18:24", "2026-12-08 19:00", "2026-12-22 22:01", "", "", "2026-12-14 18:24", "", "", ""],
       [4193, "[Migração Lib - socket hang up]  Promover biblioteca outbound-transport para Produção no outbound-dfe-service", "Product Backlog Item", "Em Elaboração TDD", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 3969, "", "", "", "", "2026-12-09 15:12", "2026-12-09 15:13", "", "2026-12-16", "2026-12-17 16:12", "", "", "2026-12-14 19:48", 1999996865.0, "", ""],
-      [4194, "TDD - Análise Tecnica", "Task", "To Do", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4193, 4.0, "", 4.0, "Backend", "2026-12-09 15:12", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-09 15:12", "", "", ""],
+      [4194, "TDD - Análise Tecnica", "Task", "Em andamento", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4193, 4.0, "", 4.0, "Backend", "2026-12-09 15:12", "2026-12-28 12:37", "", "2026-12-16", "2026-12-28 12:37", "", "", "2026-12-28 12:37", "", "", ""],
       [4195, "TDD - Document Service -  Análise Técnica para Proteção de Documentos em Estado Final", "Task", "Revisão Técnica", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 6.0, 0.0, "Backend", "2026-12-09 15:17", "2026-12-21 10:53", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-21 16:09", "", "", ""],
       [4196, "TDD -  Análise Técnica para Adequação do dfe-engine ao outbound-transport", "Task", "Em Testes Técnicos", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 4.0, 2.0, "Backend", "2026-12-09 15:21", "2026-12-22 09:34", "", "2026-12-16", "2026-12-23 14:21", "", "", "2026-12-23 14:21", "", "", ""],
       [4208, "Task 12 — Implantação em homolog", "Task", "Revisão Técnica", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 3271, 6.0, 16.91, 0.0, "Backend", "2026-12-10 10:32", "2026-12-11 11:55", "", "2026-12-10 10:32", "2026-12-24 14:48", "", "", "2026-12-24 14:47", "", "", ""],
@@ -317,10 +317,10 @@
       [4280, "TDD - Análise tecnica", "Task", "Em andamento", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4164, 6.0, 6.5, 0.0, "Backend", "2026-12-14 16:39", "2026-12-17 09:03", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-22 10:10", "", "", ""],
       [4281, "Task 1 — Leitores tolerantes no outbound-dfe-service", "Task", "Em Testes Técnicos", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, 4.0, 0.0, "Backend", "2026-12-14 17:23", "2026-12-22 09:15", "", "2026-12-16", "2026-12-23 13:41", "", "", "2026-12-23 13:41", "", "", ""],
       [4282, "Task 2 — Publicar os leitores em develop e homolog", "Task", "Done", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 2.0, "", "", "Backend", "2026-12-14 17:24", "2026-12-22 12:15", "2026-12-28 08:41", "2026-12-16", "2026-12-28 08:41", "", "", "2026-12-28 08:41", "", "", ""],
-      [4283, "Task 3 — Gravação no outbound-dfe-service", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, 0.5, 5.5, "Backend", "2026-12-14 17:24", "2026-12-28 08:41", "", "2026-12-16", "2026-12-28 12:02", "", "", "2026-12-28 09:01", "", "", ""],
-      [4284, "Task 4 — Publicar e validar a gravação em develop e homolog", "Task", "Em andamento", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-28 11:21", "", "2026-12-16", "2026-12-28 11:21", "", "", "2026-12-28 11:21", "", "", ""],
+      [4283, "Task 3 — Gravação no outbound-dfe-service", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, 1.17, 4.83, "Backend", "2026-12-14 17:24", "2026-12-28 08:41", "", "2026-12-16", "2026-12-28 12:43", "", "", "2026-12-28 09:01", "", "", ""],
+      [4284, "Task 4 — Publicar e validar a gravação em develop e homolog", "Task", "Done", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", "", "Backend", "2026-12-14 17:24", "2026-12-28 11:21", "2026-12-28 12:44", "2026-12-16", "2026-12-28 12:44", "", "", "2026-12-28 12:44", "", "", ""],
       [4285, "Task 5 — Contratos e tratamento de texto no motor", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "Backend", "2026-12-14 17:24", "2026-12-28 11:54", "", "2026-12-16", "2026-12-28 12:19", "", "", "2026-12-28 12:19", "", "", ""],
-      [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:57", "", "", "2026-12-22 19:50", "", "", ""],
+      [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "Em andamento", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-28 12:45", "", "2026-12-16", "2026-12-28 12:45", "", "", "2026-12-28 12:45", "", "", ""],
       [4287, "Task 7 — Storage, processor, README e changeset", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
       [4288, "Task 8 — Validação por XSD", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
       [4289, "Task 9 — Publicar o motor e subir os serviços", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 7.0, "", 7.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-24 14:58", "", "", "2026-12-14 17:24", "", "", ""],
@@ -409,7 +409,7 @@
       ["2026-12-22", "VOUT.26.12.2", 300.5, 210.57, 118.08, 41, 5],
       ["2026-12-23", "VOUT.26.12.2", 306.5, 231.4, 104.25, 41, 5],
       ["2026-12-24", "VOUT.26.12.2", 506.5, 290.23, 86.08, 41, 6],
-      ["2026-12-28", "VOUT.26.12.2", 508.5, 294.73, 87, 41, 6]
+      ["2026-12-28", "VOUT.26.12.2", 508.5, 295.4, 78.33, 41, 6]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
