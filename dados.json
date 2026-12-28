@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T12:09:30-03:00",
+  "atualizado_em": "2026-12-28T08:20:08-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "3710": "2026-11-30", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -12,33 +12,33 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_sprints/taskboard/Melhorias%20Backend%20-%20Outbound%20Cloud%20Product/4TAX-OUTBOUND/Melhorias%20Backend/VOUT.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-16", "AAAA-MM-DD"],
       ["Data Fim", "2026-12-28", "AAAA-MM-DD"],
-      ["Dia Atual", 7, "Dia corrido dentro da sprint"],
+      ["Dia Atual", 8, "Dia corrido dentro da sprint"],
       ["Total de Dias", 8, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 10, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 12, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 38, "Itens em progresso"],
+      ["A Fazer (qtd.)", 11, "Itens no status To Do"],
+      ["Em Andamento (qtd.)", 39, "Itens em progresso"],
       ["Concluído (qtd.)", 46, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 290.23, "Horas apontadas até o momento"],
+      ["Horas Trabalhadas", 294.23, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "87,5%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 96, "Soma automática"],
-      ["% A Fazer", "12,5%", "Calculado automaticamente"],
-      ["% Em Andamento", "39,6%", "Calculado automaticamente"],
+      ["% A Fazer", "11,5%", "Calculado automaticamente"],
+      ["% Em Andamento", "40,6%", "Calculado automaticamente"],
       ["% Concluído", "47,9%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "89,6%", "Calculado automaticamente"]
+      ["% Horas Utilizadas", "90,8%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["2686", "[Caucaia/CE] Implementar Layout", 73],
-      ["2689", "[Caucaia/CE] Teste Técnico", 65],
-      ["3115", "Adequar Layout RT (Crixás-GO)", 51],
-      ["3100", "Adequar Layout RT (Formosa/GO)", 47],
-      ["3710", "Task 25 - Varredura e remoção das condicionais restantes", 27],
-      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 3],
-      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 3],
-      ["4319", "[dfe-webhook-service] Primitivas de entrega", 3],
-      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 3],
-      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 3]
+      ["2686", "[Caucaia/CE] Implementar Layout", 74],
+      ["2689", "[Caucaia/CE] Teste Técnico", 66],
+      ["3115", "Adequar Layout RT (Crixás-GO)", 52],
+      ["3100", "Adequar Layout RT (Formosa/GO)", 48],
+      ["3710", "Task 25 - Varredura e remoção das condicionais restantes", 28],
+      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 4],
+      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 4],
+      ["4319", "[dfe-webhook-service] Primitivas de entrega", 4],
+      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 4],
+      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 4]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
@@ -49,7 +49,7 @@
       ["D5", 121.3, 118.08, -3.22],
       ["D6", 80.9, 104.25, 23.35],
       ["D7", 40.4, 86.08, 45.68],
-      ["D8", 0.0, "", ""]
+      ["D8", 0.0, 87.5, 87.5]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -57,7 +57,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 290.23, 0, 19.5, 309.73, "96%"]
+      ["VOUT.26.12.2", 324, 294.23, 0, 21.5, 315.73, "97%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -249,8 +249,8 @@
       [1403, "[Bom Jesus da Lapa/BA] Adequação de Layout RT", "Product Backlog Item", "Aguardando Validação HOM", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 1402, "", "", "", "", "2026-08-18 16:58", "2026-12-01 15:33", "", "2026-12-02", "2026-12-17 16:09", "", "", "2026-12-16 14:08", 1999997380.0, "", ""],
       [1432, "[Recovery Service] TDD + Estimativas", "Task", "To Do", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 593, 10.0, 4.0, 6.0, "Backend", "2026-08-19 09:41", "", "", "2026-12-16", "2026-12-22 22:00", "", "", "2026-11-13 09:40", "", "", ""],
       [2410, "[Desativ Legado NFSe] 4 - Validar encerramento e formalizar dívidas", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 2406, "", "", "", "", "2026-09-28 21:56", "2026-09-28 21:56", "", "2026-12-16", "2026-12-17 16:09", "", "Entrega Técnica HMG", "2026-11-17 10:10", 1999997149.0, "", ""],
-      [2562, "LEG-14 — Numerar as dívidas com dono e data", "Task", "To Do", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 3547, 3.0, 2.42, 0.58, "Backend", "2026-09-29 19:42", "", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-22 09:47", "", "", ""],
-      [2563, "LEG-15 — Fechar o review formal da onda 7", "Task", "Em andamento", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 2410, 2.0, "", 2.0, "Backend", "2026-09-29 19:43", "2026-12-24 12:51", "", "2026-12-16", "2026-12-24 12:51", "", "", "2026-12-24 12:51", "", "", ""],
+      [2562, "LEG-14 — Numerar as dívidas com dono e data", "Task", "Revisão Técnica", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 3547, 3.0, 6.42, 0.0, "Backend", "2026-09-29 19:42", "2026-12-28 07:36", "", "2026-12-16", "2026-12-28 07:37", "", "", "2026-12-28 07:37", "", "", ""],
+      [2563, "LEG-15 — Fechar o review formal da onda 7", "Task", "Em andamento", "Bernardo Enock", "4TAX-OUTBOUND", "VOUT.26.12.2", 2410, 2.0, 0.0, 4.0, "Backend", "2026-09-29 19:43", "2026-12-24 12:51", "", "2026-12-16", "2026-12-28 07:37", "", "", "2026-12-24 12:51", "", "", ""],
       [2686, "[Caucaia/CE] Implementar Layout", "Product Backlog Item", "Blocked", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 802, "", "", "", "", "2026-10-06 16:05", "2026-10-06 16:05", "", "2026-12-02", "2026-12-17 16:09", "", "Entrega Técnica HMG", "2026-12-14 15:58", 1999997398.0, "", ""],
       [2689, "[Caucaia/CE] Teste Técnico", "Task", "Em andamento", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 2686, 2.0, 3.0, 0.0, "Backend", "2026-10-06 16:07", "2026-10-23 09:37", "", "2026-12-02", "2026-12-22 22:01", "", "", "2026-10-23 09:37", "", "", ""],
       [2809, "[PDF] Prod - [cliente] - Cuiaba", "Task", "Done", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 323, "", "", "", "Backend", "2026-10-14 11:44", "2026-10-16 10:06", "2026-12-17 08:51", "2026-11-18", "2026-12-22 22:01", "", "", "2026-12-17 08:51", "", "", ""],
@@ -406,7 +406,8 @@
       ["2026-12-17", "VOUT.26.12.2", 296, 145.4, 173.67, 38, 1],
       ["2026-12-22", "VOUT.26.12.2", 300.5, 210.57, 118.08, 41, 5],
       ["2026-12-23", "VOUT.26.12.2", 306.5, 231.4, 104.25, 41, 5],
-      ["2026-12-24", "VOUT.26.12.2", 506.5, 290.23, 86.08, 41, 6]
+      ["2026-12-24", "VOUT.26.12.2", 506.5, 290.23, 86.08, 41, 6],
+      ["2026-12-28", "VOUT.26.12.2", 506.5, 294.23, 87.5, 41, 6]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
