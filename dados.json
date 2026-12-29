@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-29T16:20:06-03:00",
+  "atualizado_em": "2026-12-29T17:20:06-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -15,15 +15,15 @@
       ["Dia Atual", 8, "Dia corrido dentro da sprint"],
       ["Total de Dias", 8, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 9, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 5, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 30, "Itens em progresso"],
+      ["A Fazer (qtd.)", 4, "Itens no status To Do"],
+      ["Em Andamento (qtd.)", 31, "Itens em progresso"],
       ["Concluído (qtd.)", 63, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 305.4, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 98, "Soma automática"],
-      ["% A Fazer", "5,1%", "Calculado automaticamente"],
-      ["% Em Andamento", "30,6%", "Calculado automaticamente"],
+      ["% A Fazer", "4,1%", "Calculado automaticamente"],
+      ["% Em Andamento", "31,6%", "Calculado automaticamente"],
       ["% Concluído", "64,3%", "Calculado automaticamente"],
       ["% Horas Utilizadas", "94,3%", "Calculado automaticamente"]
     ],
@@ -56,7 +56,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 305.4, 0, 24.5, 329.9, "102%"]
+      ["VOUT.26.12.2", 324, 305.4, 0, 32.5, 337.9, "104%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -317,8 +317,8 @@
       [4284, "Task 4 — Publicar e validar a gravação em develop e homolog", "Task", "Done", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", "", "Backend", "2026-12-14 17:24", "2026-12-28 11:21", "2026-12-28 12:44", "2026-12-16", "2026-12-28 12:44", "", "", "2026-12-28 12:44", "", "", ""],
       [4285, "Task 5 — Contratos e tratamento de texto no motor", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "Backend", "2026-12-14 17:24", "2026-12-28 11:54", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-28 12:19", "", "", ""],
       [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-28 12:45", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-28 13:58", "", "", ""],
-      [4287, "Task 7 — Storage, processor, README e changeset", "Task", "Em andamento", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "2026-12-28 14:57", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-28 14:57", "", "", ""],
-      [4288, "Task 8 — Validação por XSD", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
+      [4287, "Task 7 — Storage, processor, README e changeset", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "2026-12-28 14:57", "", "2026-12-16", "2026-12-29 16:50", "", "", "2026-12-29 16:50", "", "", ""],
+      [4288, "Task 8 — Validação por XSD", "Task", "Em andamento", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-29 16:50", "", "2026-12-16", "2026-12-29 16:50", "", "", "2026-12-29 16:50", "", "", ""],
       [4289, "Task 9 — Publicar o motor e subir os serviços", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 7.0, "", 7.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4290, "Task 10 — Validação em homologação", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4291, "Task 11 — Aviso aos clientes e OK para a master", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
@@ -377,7 +377,7 @@
       [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Done", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", "", "", "Backend", "2026-12-21 10:45", "2026-12-21 16:28", "2026-12-23 16:38", "2026-12-21", "2026-12-23 16:38", "", "", "2026-12-23 16:38", "", "", ""],
       [4553, "Correções pontuais e adicionais ao TDD", "Task", "Em andamento", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, "", "", "", "Backend", "2026-12-22 17:21", "2026-12-22 17:39", "", "2026-12-22", "2026-12-22 22:01", "", "", "2026-12-22 17:39", "", "", ""],
       [4555, "[Santa Bárbara d’Oeste/SP] Adequar layout SigISSWeb para IBSCBS", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 1152, "", "", "", "", "2026-12-22 17:57", "2026-12-22 18:04", "", "2026-12-22", "2026-12-22 18:05", "", "Deploy em Produção", "2026-12-22 18:04", "", "", ""],
-      [4556, "Adequar layout SigISSWeb NFS-e para Santa Bárbara d’Oeste (IBSCBS)", "Task", "Em andamento", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4555, 4.0, 6.0, 0.0, "Backend", "2026-12-22 17:58", "2026-12-23 16:21", "", "2026-12-22", "2026-12-29 11:21", "", "", "2026-12-29 11:21", "", "", ""],
+      [4556, "Adequar layout SigISSWeb NFS-e para Santa Bárbara d’Oeste (IBSCBS)", "Task", "Revisão Técnica", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4555, 4.0, 6.0, 0.0, "Backend", "2026-12-22 17:58", "2026-12-23 16:21", "", "2026-12-22", "2026-12-29 17:05", "", "", "2026-12-29 17:04", "", "", ""],
       [4560, "[NFSe] Mapeamento inconsistências de cancelamentos -  Issnet", "Bug API", "Revisão Técnica", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 1165, 200.0, 32.0, 0.0, "", "2026-12-23 10:48", "2026-12-24 11:13", "", "2026-12-23", "2026-12-24 11:13", "", "", "2026-12-24 11:13", "", "", ""],
       [4578, "Regressao no schema do DfeReferenciado", "Bug API", "Done", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4168, 2.0, "", 2.0, "", "2026-12-28 11:51", "2026-12-28 11:51", "2026-12-28 12:03", "2026-12-28", "2026-12-28 12:03", "", "", "2026-12-28 12:03", "", "", ""]
     ],
