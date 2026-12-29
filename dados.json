@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-29T17:20:06-03:00",
+  "atualizado_em": "2026-12-29T18:20:06-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -318,7 +318,7 @@
       [4285, "Task 5 — Contratos e tratamento de texto no motor", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "Backend", "2026-12-14 17:24", "2026-12-28 11:54", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-28 12:19", "", "", ""],
       [4286, "Task 6 — SoapResponseXmlSerializer", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-28 12:45", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-28 13:58", "", "", ""],
       [4287, "Task 7 — Storage, processor, README e changeset", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 6.0, "", 6.0, "Backend", "2026-12-14 17:24", "2026-12-28 14:57", "", "2026-12-16", "2026-12-29 16:50", "", "", "2026-12-29 16:50", "", "", ""],
-      [4288, "Task 8 — Validação por XSD", "Task", "Em andamento", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-29 16:50", "", "2026-12-16", "2026-12-29 16:50", "", "", "2026-12-29 16:50", "", "", ""],
+      [4288, "Task 8 — Validação por XSD", "Task", "Revisão Técnica", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "Backend", "2026-12-14 17:24", "2026-12-29 16:50", "", "2026-12-16", "2026-12-29 17:33", "", "", "2026-12-29 17:33", "", "", ""],
       [4289, "Task 9 — Publicar o motor e subir os serviços", "Task", "To Do", "Lucas Pires", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 7.0, "", 7.0, "Backend", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4290, "Task 10 — Validação em homologação", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 8.0, "", 8.0, "", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
       [4291, "Task 11 — Aviso aos clientes e OK para a master", "Task", "To Do", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 922, 3.0, "", 3.0, "", "2026-12-14 17:24", "", "", "2026-12-16", "2026-12-29 11:01", "", "", "2026-12-14 17:24", "", "", ""],
