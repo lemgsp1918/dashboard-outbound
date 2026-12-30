@@ -62,3 +62,13 @@ Vem da Capacity da sprint atual no Azure DevOps: horas por dia viram % da jornad
 ## Dependências
 
 Vêm dos vínculos Predecessor/Sucessor do Azure DevOps com ao menos um card na sprint atual; "Relacionado" não entra. Card de fora da sprint só aparece enquanto está aberto e não gera alerta.
+
+## Aba Fluxo de decisão (em Análises)
+
+Lê a seção `Fluxo` do `dados.json`, que a atualização de hora em hora monta com o histórico dos cards (`tools/fluxo.py`).
+Só entram Tasks e Bugs com o desenvolvimento iniciado; os que estão em "To do" ficam de fora, mesmo impedidos.
+
+- Prazos, na Config: `Dias até a triagem` e `Dias após a triagem até o Head` (sem valor, 2 e 2 dias úteis).
+- Tags lidas no card: `Triagem LT`, `Escalado Head` e, como motivo do impedimento, as que começam com "Aguardando" ou "Motivo". O campo Motivo do Impedimento também vale, onde existir.
+- Os comentários são lidos só para saber se citam pessoa e data; o texto não é gravado.
+- Testar as regras: `python tools/testes/test_fluxo.py` e `node tools/testes/test_decisao.js`.

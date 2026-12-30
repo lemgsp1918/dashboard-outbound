@@ -926,6 +926,31 @@ tr.agover td{background:var(--red-dim)}
 .afi-chart svg text.wipover{fill:var(--red);font-weight:700}
 .cr-sel{max-width:170px}
 @media (max-width:560px){.afi-fun .fr{grid-template-columns:1fr;gap:4px}.afi-fun .fv{text-align:left}}
+/* fluxo de decisão */
+button.dec-k{text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+button.dec-k.on{border-color:var(--primary-light);box-shadow:0 0 0 1px var(--primary-light)}
+.dec-t td:nth-child(2){min-width:210px}
+.dec-t th.n{white-space:normal;min-width:84px}
+.dec-ol{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--text)}
+.dec-h{font:600 15px/1.4 var(--font-head);margin:0 0 12px}
+.dec-tr{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;padding:0}
+.dec-tr li{border-top:4px solid var(--border);padding-top:6px;font-size:12px;color:var(--text-muted)}
+.dec-tr li.ok{border-color:var(--primary-light)}
+.dec-tr li.on{border-color:var(--amber);color:var(--text);font-weight:700}
+.dec-pq{font-size:13.5px;line-height:1.5;margin:0 0 10px;color:var(--text)}
+.dec-dl{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;font-size:13px;margin:0 0 8px}
+.dec-dl dt{color:var(--text-muted)}.dec-dl dd{margin:0;color:var(--text)}
+.dec-t2{font:600 13.5px var(--font-head);margin:14px 0 8px}
+.dec-op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dec-op button{text-align:left;font:13px/1.45 var(--font-ui);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer}
+.dec-op button>span:last-child{display:block;font-size:12px;color:var(--text-muted);margin-top:3px}
+.dec-op button.on{border-color:var(--primary-light);box-shadow:0 0 0 1px var(--primary-light)}
+.dec-ps{margin-top:12px;font-size:13px;color:var(--text)}
+.dec-tx{background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0 0;line-height:1.5}
+.dec-av{background:var(--amber-dim);color:var(--text);border-radius:8px;padding:8px 12px;margin:0 0 8px}
+.dec-ac{margin-top:14px}.dec-ac a{text-decoration:none}
+@media (max-width:560px){.dec-op{grid-template-columns:1fr}.dec-dl{grid-template-columns:110px 1fr}}
+
 .afi-chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);cursor:pointer;padding:0 4px}
 .afi-chk input{width:15px;height:15px;margin:0;accent-color:var(--primary)}
 .card .afi-scroll{margin-top:8px}
@@ -1954,7 +1979,7 @@ C.defaults = () => ({
   todo: ['new', 'to do', 'todo', 'a fazer', 'approved', 'committed', 'proposed', 'aberto'],
   flowTypes: ['user story', 'product backlog item', 'pbi', 'historia', 'bug', 'defeito'],
   leadStart: 'criacao',            // 'criacao' | 'entrada na sprint'
-  overrunPct: 10, staleDays: 3, doingMaxDays: 5, remainingPct: 100, hoursPerDay: 6,
+  overrunPct: 10, staleDays: 3, triDays: 2, headDays: 2, doingMaxDays: 5, remainingPct: 100, hoursPerDay: 6,
   lateEntryTol: 1, concPct: 50, concMin: 3, minSample: 5, paceMinPct: 80,
   holidays: [], baseUrl: '', wipPerson: 3, wipCol: 8, wipColBy: {}, acordoStage: {}, severity: Object.fromEntries(C.RULES.map(r => [r.id, r.sev])), sprintStart: null, sprintEnd: null
 });
@@ -1972,7 +1997,7 @@ C.parseConfig = rows => {
   if ((v = get('Estados não iniciados', 'Estados nao iniciados'))) cfg.todo = list(v);
   if ((v = get('Tipos no fluxo'))) cfg.flowTypes = list(v);
   if ((v = get('Lead Time início', 'Lead Time inicio'))) cfg.leadStart = C.norm(v).indexOf('sprint') >= 0 ? 'entrada na sprint' : 'criacao';
-  const nums = [['overrunPct', 'Limite esforço excedido (%)'], ['staleDays', 'Dias sem atualização'], ['doingMaxDays', 'Dias em andamento máximo'],
+  const nums = [['overrunPct', 'Limite esforço excedido (%)'], ['staleDays', 'Dias sem atualização'], ['triDays', 'Dias até a triagem'], ['headDays', 'Dias após a triagem até o Head'], ['doingMaxDays', 'Dias em andamento máximo'],
     ['remainingPct', 'Restante vs capacidade (%)'], ['hoursPerDay', 'Horas por dia por pessoa'], ['lateEntryTol', 'Tolerância de entrada na sprint (dias)'],
     ['concPct', 'Concentração mínima (%)'], ['concMin', 'Concentração mínima (qtd)'], ['minSample', 'Amostra mínima'], ['paceMinPct', 'Ritmo mínimo (%)']];
   nums.forEach(([k, label]) => { const x = C.num(get(label)); if (x != null) cfg[k] = x; });
@@ -2660,6 +2685,65 @@ C.teamsText = s => {
 
 
 /* ========== Módulo 5 · resumo por regras ========== */
+/* ========== Módulo 7 · Fluxo de decisão ========== */
+C.parseFluxo = rows => {
+  if (!rows || !rows.length) return null;
+  const A = { id: ['ID'], mov: ['Última Movimentação'], movTipo: ['Tipo da Movimentação'], imp: ['Impedido Desde'], impFim: ['Impedimento Retirado Em'], motivo: ['Motivo'],
+    com: ['Comentário no Impedimento'], pessoa: ['Cita Pessoa'], data: ['Cita Data'], tri: ['Triagem LT Em'], head: ['Escalado Head Em'], revisor: ['Revisor'], leitura: ['Leitura'] };
+  const hm = C.headerMap(rows[0], A);
+  if (hm.id === undefined) return null;
+  return rows.slice(1).map(r => { const o = {}; Object.keys(A).forEach(k => { o[k] = hm[k] === undefined ? '' : String(r[hm[k]] == null ? '' : r[hm[k]]).trim(); }); return o; });
+};
+C.FILAS = [['triagem', 'Triagem do Líder Técnico'], ['imped', 'Impedimento em acompanhamento'], ['head', 'Escalar ao Head'], ['nc', 'Não calculável']];
+// Datas "AAAA-MM-DD HH:MM" são comparadas como texto, para respeitar a hora.
+C.decidir = (it, f, ctx) => {
+  const cfg = ctx.cfg, n = d => `${d} dia${d === 1 ? '' : 's'} ${d === 1 ? 'útil' : 'úteis'}`;
+  const out = { item: it, f, fila: null, dias: null, impedido: !!f.imp, falta: [], quem: '', etapa: '', porque: '', avisos: [] };
+  const st = C.norm(it.state), semHoras = !it.rem;
+  if (ctx.status.get(it.id) !== 'doing') return out; // só entra Task com o desenvolvimento iniciado
+  if (out.impedido) out.quem = 'Quem resolve o impedimento';
+  else if (semHoras && st.indexOf('revis') === 0) out.quem = f.revisor ? 'Quem revisa: ' + f.revisor : 'Quem revisa';
+  else if (semHoras && st.indexOf('em test') === 0) out.quem = 'Quem testa';
+  else if (semHoras && /homolog|validacao hom/.test(st)) out.quem = 'Quem homologa';
+  else out.quem = it.owner || 'Sem responsável';
+  const base = f.mov; // última mudança de estado ou de horas
+  out.base = base; out.baseTipo = f.movTipo;
+  const d0 = C.date(base);
+  if ((f.leitura && f.leitura !== 'OK') || !d0) { out.fila = 'nc'; out.etapa = 'Sem evidência suficiente'; out.porque = f.leitura && f.leitura !== 'OK' ? f.leitura + '.' : 'O histórico não trouxe uma data de movimentação.'; return out; }
+  const hol = cfg._holSet, dias = C.bdays(d0, ctx.ref, hol);
+  out.dias = dias;
+  if (out.impedido) {
+    if (!f.motivo) out.falta.push('tag de motivo');
+    if (f.com !== 'Sim') out.falta.push('comentário com responsável e próxima data');
+    else { if (f.pessoa !== 'Sim') out.falta.push('responsável citado no comentário'); if (f.data !== 'Sim') out.falta.push('próxima data no comentário'); }
+  }
+  const completo = out.impedido && !out.falta.length;
+  if (f.impFim) out.avisos.push('Impedimento retirado em ' + C.br(C.date(f.impFim)) + '.');
+  const vale = q => q && q >= base;
+  if ((f.tri && !vale(f.tri)) || (f.head && !vale(f.head))) out.avisos.push('Há tag de etapa anterior à última movimentação; ela não conta e pode ser retirada.');
+  if (vale(f.head)) { out.fila = 'head'; out.etapa = 'Já escalada, aguardando decisão'; out.porque = 'Escalada registrada em ' + C.br(C.date(f.head)) + '.'; return out; }
+  if (vale(f.tri)) {
+    const t = C.bdays(C.date(f.tri), ctx.ref, hol); out.diasTri = t;
+    if (t >= cfg.headDays) { out.fila = 'head'; out.etapa = 'Escalar'; out.porque = `Triagem registrada em ${C.br(C.date(f.tri))} e ${n(t)} sem avanço desde então (limite ${cfg.headDays}).`; }
+    else { out.fila = completo ? 'imped' : 'triagem'; out.etapa = 'Em tratamento'; out.porque = `Triagem registrada em ${C.br(C.date(f.tri))}. ${n(t)} de ${cfg.headDays} antes de ir ao Head.`; }
+    return out;
+  }
+  if (dias < cfg.triDays) {
+    if (out.impedido) { out.fila = 'imped'; out.etapa = completo ? 'Plano registrado' : 'Completar o registro'; out.porque = `Impedida e ainda dentro do prazo: ${n(dias)} de ${cfg.triDays}.`; }
+    return out;
+  }
+  if (completo && dias < cfg.triDays + cfg.headDays) { out.fila = 'imped'; out.etapa = 'Plano registrado'; out.porque = `${n(dias)} sem avanço, com impedimento completo. Acompanhar a próxima data.`; return out; }
+  out.fila = 'triagem'; out.etapa = 'Aguardando triagem';
+  out.porque = completo ? `Impedimento completo, mas ${n(dias)} sem avanço. O Líder Técnico confirma o plano antes de levar ao Head.`
+    : `${n(dias)} sem avanço (limite ${cfg.triDays}) e ${out.impedido ? 'impedimento com registro incompleto' : 'nenhum impedimento marcado'}.`;
+  return out;
+};
+C.decisao = (ctx, sprint) => {
+  const all = (ctx.fluxo || []).map(f => ({ f, it: ctx.byId.get(f.id) })).filter(x => x.it && (!sprint || x.it.sprint === sprint)).map(x => C.decidir(x.it, x.f, ctx));
+  const filas = {}; C.FILAS.forEach(q => { filas[q[0]] = all.filter(x => x.fila === q[0]).sort((a, b) => (b.dias || 0) - (a.dias || 0) || C.natCmp(a.item.id, b.item.id)); });
+  return { filas, total: all.length, prazo: all.filter(x => !x.fila && ctx.status.get(x.item.id) === 'doing').length };
+};
+
 C.itemUrl = (ctx, it) => it.link || (ctx.cfg.baseUrl ? ctx.cfg.baseUrl.replace(/\/$/, '') + '/' + it.id : '');
 C.facts = ctx => {
   const cfg = ctx.cfg, sp = ctx.current;
@@ -2957,9 +3041,9 @@ const f1 = n => n == null || !Number.isFinite(n) ? '–' : (Math.round(n * 10) /
 const f0 = n => n == null || !Number.isFinite(n) ? '–' : Math.round(n).toString();
 const sh = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const sprintShort = s => { const m = String(s || '').match(/(\d+\.\d+)$/); return m ? m[1] : sh(s, 8); };
-const TABS = [['dep', 'Dependências'], ['esf', 'Esforço'], ['risco', 'Riscos'], ['fluxo', 'Fluxo'], ['aging', 'Aging WIP'], ['acordo', 'Acordo da sprint'], ['carry', 'Carry-over'], ['resumo', 'Resumo executivo'], ['dados', 'Regras e dados']];
-const TABNAMES = ['Itens', 'Dependencias', 'Snapshots', 'Config', 'Capacidade', 'Alertas_Status', 'Sprint'];
-const S = { tab: 'dep', sprint: null, ctx: null, rows: null, mode: 'demo', loadedAt: null, loadInfo: [], err: '', mounted: false, loading: false,
+const TABS = [['dep', 'Dependências'], ['esf', 'Esforço'], ['risco', 'Riscos'], ['decisao', 'Fluxo de decisão'], ['fluxo', 'Fluxo'], ['aging', 'Aging WIP'], ['acordo', 'Acordo da sprint'], ['carry', 'Carry-over'], ['resumo', 'Resumo executivo'], ['dados', 'Regras e dados']];
+const TABNAMES = ['Itens', 'Dependencias', 'Snapshots', 'Config', 'Capacidade', 'Alertas_Status', 'Sprint', 'Fluxo'];
+const S = { dec: { fila: '' }, tab: 'dep', sprint: null, ctx: null, rows: null, mode: 'demo', loadedAt: null, loadInfo: [], err: '', mounted: false, loading: false,
   dep: { q: '', spr: '', own: '', st: '', typ: '', team: '', pend: false, depth: 'direta', sel: null, zoom: 1 },
   esf: { st: '', own: '', group: false, sort: 'id', dir: 1 }, risk: { sev: '', status: '', rule: '' }, fluxo: { business: false, a: '', b: '' }, sum: { kind: 'daily', q: 0 } };
 
@@ -2983,6 +3067,7 @@ function ingest(rows, mode) {
   const data = { items: C.parseItems(rows.Itens), deps: C.parseDeps(rows.Dependencias), snapshots: C.parseSnapshots(rows.Snapshots), capacity: C.parseCapacity(rows.Capacidade),
     alertStatus: C.parseAlertStatus(rows.Alertas_Status), sprintInfo: sprintInfo };
   S.ctx = C.buildContext(data, cfg);
+  S.ctx.fluxo = C.parseFluxo(rows.Fluxo);
   postIngest(rows, mode);
   if (S.sprint == null || (S.sprint !== 'ALL' && !S.ctx.sprints.includes(S.sprint))) S.sprint = S.ctx.current;
 }
@@ -3099,7 +3184,7 @@ function render() {
     ? `<div class="afi-banner real"><span><b>Dados do Azure DevOps</b> · atualizados em ${C.br(S.loadedAt)} ${String(S.loadedAt.getHours()).padStart(2, '0')}:${String(S.loadedAt.getMinutes()).padStart(2, '0')} · data de referência dos cálculos: ${C.br(ctx.ref)}${S.loadInfo.some(i => i && !i.ok) ? ' · seções ausentes: ' + S.loadInfo.filter(i => i && !i.ok).map(i => i.tab).join(', ') : ''}</span></div>`
     : `<div class="afi-banner demo"><span><b>Dados ilustrativos.</b> Estas análises usam um exemplo de demonstração (referência ${C.br(ctx.ref)}), não os dados do time. Clique em "Atualizar Análises" para tentar de novo.${S.err ? ' <b>' + esc(S.err) + '</b>' : ''}</span></div>`;
   const body = $('#afiBody');
-  ({ dep: vDep, esf: vEsf, risco: vRisco, fluxo: vFluxo, aging: vAging, acordo: vAcordo, carry: vCarry, resumo: vResumo, dados: vDados }[S.tab])(body);
+  ({ dep: vDep, esf: vEsf, risco: vRisco, decisao: vDecisao, fluxo: vFluxo, aging: vAging, acordo: vAcordo, carry: vCarry, resumo: vResumo, dados: vDados }[S.tab])(body);
 }
 const spFilter = () => S.sprint === 'ALL' ? () => true : (i => i.sprint === S.sprint);
 const spName = () => S.sprint === 'ALL' ? 'todas as sprints' : S.sprint;
@@ -3436,6 +3521,59 @@ function scatter(o) {
   const dots = cols.map((c, i) => { const ps = o.pts.filter(p => p.col === c.name); return ps.map((p, j) => { const jit = ps.length > 1 ? ((j % 5) - Math.min(4, ps.length - 1) / 2) * 11 : 0; const cx = L + gw * i + gw / 2 + jit, over = o.p85 != null && p.d > o.p85;
     return `<circle data-wi="${esc(p.id)}" cx="${cx.toFixed(1)}" cy="${y(p.d).toFixed(1)}" r="5.5" fill="${over ? 'var(--red)' : 'var(--primary-light)'}" fill-opacity=".85" stroke="var(--surface)" stroke-width="1.5" style="cursor:pointer"><title>#${esc(p.id)} · ${esc(sh(p.title, 60))} · ${p.d} d${over ? ' (acima do P85)' : ''}</title></circle>`; }).join(''); }).join('');
   return `<div class="afi-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria)}"><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/><line class="ax" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${g}${ref(o.p50, 'P50', 'var(--green-strong)')}${ref(o.p85, 'P85', 'var(--amber)')}${dots}</svg></div>`;
+}
+
+/* ================= Fluxo de decisão ================= */
+const DEC_INFO = {
+  triagem: 'O Líder Técnico verifica a causa e define ação, responsável e próxima data.',
+  imped: 'Impedimentos com plano registrado ou ainda dentro do prazo.',
+  head: 'Já passaram pela triagem e continuam sem avanço.',
+  nc: 'Faltam dados para dizer se a Task está parada.' };
+const DEC_OPC = {
+  avancou: { nome: 'Houve avanço', quando: 'O trabalho andou, mas o card não mostra.', passos: ['Atualize o estado ou as horas do card.', 'Retire as tags Triagem LT e Escalado Head, se houver.'] },
+  imped: { nome: 'É um impedimento', quando: 'Algo externo impede a Task e já existe um plano.', passos: ['Marque o campo Impedimento.', 'Inclua uma tag de motivo que comece com "Aguardando", como Aguardando Back.', 'Comente citando o responsável com @ e a próxima data.'],
+    txt: 'Impedimento: [causa]. Ação: [o que será feito]. Responsável: @[nome]. Próxima atualização: [dd/mm].' },
+  triagem: { nome: 'Líder Técnico vai tratar', quando: 'A causa ou a próxima ação ainda não está clara.', passos: ['Inclua a tag Triagem LT.', 'Comente a causa, a ação, o responsável com @ e a próxima data.'],
+    txt: 'Triagem LT. Causa: [causa]. Ação: [próximo passo]. Responsável: @[nome]. Próxima atualização: [dd/mm].' },
+  head: { nome: 'Escalar ao Head', quando: 'A triagem foi feita e é preciso uma decisão de prioridade, capacidade ou plano.', passos: ['Inclua a tag Escalado Head.', 'Comente o impacto, o que já foi tentado e a decisão necessária.'],
+    txt: 'Escalado ao Head. Impacto na Sprint: [impacto]. Já tentado: [ações]. Opções: [opções]. Decisão necessária: [decisão] até [dd/mm].' } };
+const decSug = x => x.fila === 'head' ? (x.etapa === 'Escalar' ? 'head' : null) : x.fila === 'imped' ? (x.falta.length ? 'imped' : null) : x.fila === 'triagem' && x.etapa === 'Aguardando triagem' ? 'triagem' : null;
+const decImp = x => !x.impedido ? '<span class="afi-note">Não marcado</span>' : x.falta.length ? '<span class="afi-flag">Incompleto</span>' : '<span class="afi-st tratado">Completo</span>';
+function vDecisao(body) {
+  const ctx = S.ctx, F = S.dec, cfg = ctx.cfg;
+  if (!ctx.fluxo) { body.innerHTML = '<div class="card"><div class="afi-empty">O histórico dos cards ainda não foi lido. A seção "Fluxo" não existe em dados.json.</div></div>'; return; }
+  const R = C.decisao(ctx, S.sprint === 'ALL' ? null : S.sprint);
+  const vis = C.FILAS.filter(q => !F.fila || F.fila === q[0]);
+  const tabela = q => { const l = R.filas[q[0]]; return `<div class="card afi-card-gap"><div class="card-title">${q[1]} · ${l.length}</div><div class="card-desc">${DEC_INFO[q[0]]}</div>${l.length ? `<div class="afi-scroll"><table class="afi-t dec-t"><thead><tr><th>ID</th><th>Task</th><th>Estado</th><th class="n">Dias úteis sem avanço</th><th>Impedimento</th><th>Quem pode agir</th><th>Etapa</th><th></th></tr></thead><tbody>${l.map(x => `<tr><td>${chip(x.item.id)}</td><td>${esc(sh(x.item.title, 70))}</td><td>${esc(x.item.state)}</td><td class="n"><b>${x.dias == null ? '–' : x.dias}</b></td><td>${decImp(x)}</td><td>${esc(x.quem)}</td><td>${esc(x.etapa)}</td><td><button type="button" class="afi-btn sm" data-dec="${esc(x.item.id)}" aria-label="Decidir sobre a Task ${esc(x.item.id)}">Decidir</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="afi-empty">Nenhuma Task nesta fila.</div>'}</div>`; };
+  body.innerHTML = `<div class="afi-kpis">${C.FILAS.map(q => `<button type="button" class="kpi dec-k ${F.fila === q[0] ? 'on' : ''}" data-fila="${q[0]}" aria-pressed="${F.fila === q[0]}"><span class="kpi-label">${q[1]}</span><span class="kpi-value">${R.filas[q[0]].length}</span></button>`).join('')}</div>
+  <div class="afi-banner"><span><b>Avanço</b> é mudança de estado ou de horas. Comentário e troca de Sprint não contam. Prazos em dias úteis, sem feriados e folgas do time. Outras ${R.prazo} Tasks em andamento estão dentro do prazo.</span></div>
+  ${vis.map(tabela).join('')}
+  <details class="afi-d"><summary>Como o fluxo funciona</summary><div class="card" style="margin-top:8px"><ol class="dec-ol"><li><b>${cfg.triDays} dias úteis sem avanço:</b> a Task vai para a triagem do Líder Técnico. Se o impedimento estiver completo, fica em acompanhamento.</li><li><b>Impedimento completo</b> tem uma tag que começa com "Aguardando" ou "Motivo" e um comentário que cita uma pessoa e uma data, feito desde o dia em que foi marcado.</li><li><b>Impedimento completo e ${cfg.triDays + cfg.headDays} dias úteis sem avanço:</b> o Líder Técnico confirma o plano.</li><li><b>Mais ${cfg.headDays} dias úteis após a triagem, sem avanço:</b> a Task vai para o Head. Nenhuma chega ao Head sem triagem.</li><li><b>Quando a Task avança,</b> ela sai da fila sozinha e a contagem recomeça.</li></ol><p class="afi-note">Só entram Tasks e Bugs com o desenvolvimento iniciado. Os que estão em "To do" ficam de fora, mesmo impedidos; esses impedimentos aparecem na aba Sprint. A decisão é registrada no card do Azure DevOps e aparece aqui na leitura seguinte.</p></div></details>`;
+  $$('[data-fila]', body).forEach(b => b.onclick = () => { F.fila = F.fila === b.dataset.fila ? '' : b.dataset.fila; vDecisao(body); const n = $(`[data-fila="${b.dataset.fila}"]`, body); if (n) n.focus(); });
+  const todas = C.FILAS.flatMap(q => R.filas[q[0]]);
+  $$('[data-dec]', body).forEach(b => b.onclick = () => abrirDecisao(todas.find(x => x.item.id === b.dataset.dec), b));
+}
+function abrirDecisao(x, origem) {
+  const box = $('#afiModalBox'), it = x.item, f = x.f, u = url(it), sug = decSug(x), br = v => v ? C.br(C.date(v)) : '';
+  let esc_ = sug;
+  const passo = x.fila === 'head' ? 3 : x.fila === 'triagem' ? 2 : x.fila === 'imped' ? (x.diasTri == null ? 1 : 2) : 0;
+  const trilha = ['Sem avanço', x.impedido ? 'Impedimento' : 'Verificar causa', 'Líder Técnico', 'Head'].map((n, i) => `<li class="${i < passo ? 'ok' : i === passo ? 'on' : ''}" ${i === passo ? 'aria-current="step"' : ''}>${n}</li>`).join('');
+  const linha = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
+  const pinta = () => {
+    const o = DEC_OPC[esc_];
+    box.innerHTML = `<h4 class="dec-h">#${esc(it.id)} · ${esc(it.title)}</h4>${x.fila === 'nc' ? '' : `<ol class="dec-tr">${trilha}</ol>`}
+    <p class="dec-pq"><b>${esc(x.etapa)}.</b> ${esc(x.porque)}</p>
+    <dl class="dec-dl">${linha('Estado', esc(it.state))}${linha('Responsável', esc(it.owner || 'Sem responsável'))}${linha('Quem pode agir', esc(x.quem))}${linha('Contagem desde', x.base ? br(x.base) + ' · ' + esc(x.baseTipo) : '–')}${x.impedido ? linha('Impedida desde', br(f.imp)) + linha('Motivo', esc(f.motivo || 'Sem tag de motivo')) + linha('Falta registrar', esc(x.falta.join('; ') || 'Nada')) : ''}${linha('Horas restantes', it.rem == null ? 'Não informado' : f1(it.rem) + ' h')}</dl>
+    ${x.avisos.map(a => `<p class="afi-note">${esc(a)}</p>`).join('')}
+    <div class="dec-t2">Qual caminho seguir?</div>
+    <div class="dec-op">${Object.entries(DEC_OPC).map(([k, v]) => `<button type="button" data-op="${k}" aria-pressed="${k === esc_}" class="${k === esc_ ? 'on' : ''}"><b>${v.nome}</b>${k === sug ? ' <span class="afi-st analise">Sugerido</span>' : ''}<span>${v.quando}</span></button>`).join('')}</div>
+    ${o ? `<div class="dec-ps">${esc_ === 'head' && x.diasTri == null && x.fila !== 'head' ? '<p class="dec-av">Esta Task ainda não tem triagem registrada. Passe antes pelo Líder Técnico.</p>' : ''}<b>Registre no Azure DevOps</b><ol class="dec-ol">${o.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>${o.txt ? `<p class="dec-tx">${esc(o.txt)}</p>` : ''}</div>` : ''}
+    <div class="afi-tools dec-ac">${o && o.txt ? '<button type="button" class="afi-btn" id="decCopy">Copiar comentário</button>' : ''}${u ? `<a class="afi-btn pri" href="${esc(u)}" target="_blank" rel="noopener">Abrir no Azure DevOps</a>` : ''}<button type="button" class="afi-btn" id="decX">Fechar</button></div>`;
+    $$('[data-op]', box).forEach(b => b.onclick = () => { esc_ = b.dataset.op; pinta(); $(`[data-op="${esc_}"]`, box).focus(); });
+    $('#decX').onclick = () => { $('#afiModal').classList.remove('show'); if (origem) origem.focus(); };
+    if (o && o.txt) $('#decCopy').onclick = () => copy(o.txt).then(() => toast('Comentário copiado. Preencha os campos entre colchetes.', 'success'));
+  };
+  pinta(); $('#afiModal').classList.add('show'); $('#decX').focus({ preventScroll: true }); box.scrollTop = 0;
 }
 
 /* ================= Aging WIP ================= */
