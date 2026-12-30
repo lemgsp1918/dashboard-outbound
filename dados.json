@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T17:03:31-03:00",
+  "atualizado_em": "2026-12-30T17:06:16-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -12,8 +12,8 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_sprints/taskboard/Melhorias%20Backend%20-%20Outbound%20Cloud%20Product/4TAX-OUTBOUND/Melhorias%20Backend/VOUT.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-16", "AAAA-MM-DD"],
       ["Data Fim", "2026-12-28", "AAAA-MM-DD"],
-      ["Dia Atual", 8, "Dia corrido dentro da sprint"],
-      ["Total de Dias", 8, "Duração total da sprint em dias úteis/corridos"],
+      ["Dia Atual", 7, "Dia corrido dentro da sprint"],
+      ["Total de Dias", 7, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 9, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 0, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 22, "Itens em progresso"],
@@ -42,13 +42,12 @@
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
       ["D1", 283, 173.25, -109.75],
-      ["D2", 242.6, 173.67, -68.93],
-      ["D3", 202.1, "", ""],
-      ["D4", 161.7, "", ""],
-      ["D5", 121.3, 118.08, -3.22],
-      ["D6", 80.9, 104.25, 23.35],
-      ["D7", 40.4, 86.08, 45.68],
-      ["D8", 0.0, 74.33, 74.33]
+      ["D2", 235.8, 173.67, -62.13],
+      ["D3", 188.7, "", ""],
+      ["D4", 141.5, "", ""],
+      ["D5", 94.3, 118.08, 23.78],
+      ["D6", 47.2, 104.25, 57.05],
+      ["D7", 0.0, 74.33, 74.33]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -421,7 +420,7 @@
       ["Concentração mínima (qtd)", 3, "R8: mínimo de relações pendentes"],
       ["Amostra mínima", 5, "Abaixo disso, métricas de fluxo avisam amostra pequena"],
       ["Ritmo mínimo (%)", 80, "R10: ritmo observado vs necessário"],
-      ["Feriados", "2026-11-20;2026-12-25;2027-01-01", "Datas AAAA-MM-DD separadas por ; (excluídas dos dias úteis)"],
+      ["Feriados", "2026-11-20;2026-12-24;2026-12-25;2027-01-01", "Datas AAAA-MM-DD separadas por ; (excluídas dos dias úteis)"],
       ["URL base Work Item", "", "Ex.: https://dev.azure.com/ORG/PROJETO/_workitems/edit (vazio = derivada do link da sprint)"],
       ["Severidade R1", "Alto", "Crítico, Alto, Médio, Baixo ou Informativo"],
       ["Severidade R2", "Médio", "Crítico, Alto, Médio, Baixo ou Informativo"],
