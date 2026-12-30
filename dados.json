@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-29T18:20:06-03:00",
+  "atualizado_em": "2026-12-30T08:20:05-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -18,26 +18,26 @@
       ["A Fazer (qtd.)", 4, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 31, "Itens em progresso"],
       ["Concluído (qtd.)", 63, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 305.4, "Horas apontadas até o momento"],
+      ["Horas Trabalhadas", 305.98, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 98, "Soma automática"],
       ["% A Fazer", "4,1%", "Calculado automaticamente"],
       ["% Em Andamento", "31,6%", "Calculado automaticamente"],
       ["% Concluído", "64,3%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "94,3%", "Calculado automaticamente"]
+      ["% Horas Utilizadas", "94,4%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["2686", "[Caucaia/CE] Implementar Layout", 75],
-      ["2689", "[Caucaia/CE] Teste Técnico", 67],
-      ["3115", "Adequar Layout RT (Crixás-GO)", 53],
-      ["3100", "Adequar Layout RT (Formosa/GO)", 49],
-      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 5],
-      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 5],
-      ["4319", "[dfe-webhook-service] Primitivas de entrega", 5],
-      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 5],
-      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 5]
+      ["2686", "[Caucaia/CE] Implementar Layout", 76],
+      ["2689", "[Caucaia/CE] Teste Técnico", 68],
+      ["3115", "Adequar Layout RT (Crixás-GO)", 54],
+      ["3100", "Adequar Layout RT (Formosa/GO)", 50],
+      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 6],
+      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 6],
+      ["4319", "[dfe-webhook-service] Primitivas de entrega", 6],
+      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 6],
+      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 6]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
@@ -56,7 +56,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 305.4, 0, 32.5, 337.9, "104%"]
+      ["VOUT.26.12.2", 324, 305.98, 0, 32.5, 338.48, "104%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -238,7 +238,7 @@
       [4163, "[NF-e/NFC-e] NT 2026.011 v1.0 - Implementação dos Eventos RTC", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4163/?view=edit", 0, 1],
       [4165, "[NFe] NT 2025.002 v1.60 - Reforma Tributária (IBS/CBS/IS", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4165/?view=edit", 0, 1],
       [4503, "Implementar DANFE Simplificado Tipo 2 — NT 2026.003", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4503/?view=edit", 0, 1],
-      [4579, "[XML SEFAZ] Registrar e disponibilizar XML individual de eventos da NF-e", "New", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4579/?view=edit", 0, 1],
+      [4579, "[XML SEFAZ] Registrar e disponibilizar XML individual de eventos da NF-e", "In Progress", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4579/?view=edit", 0, 1],
       [4595, "[BP-e] Implementar emissão e eventos do Bilhete de Passagem Eletrônico", "In Progress", 0, "https://dev.azure.com/4TAX-OUTBOUND/4TAX-OUTBOUND/_workitems/edit/4595/?view=edit", 0, 3]
     ],
     "Itens": [
@@ -299,7 +299,7 @@
       [4194, "Implementação", "Task", "Revisão Técnica", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4193, 4.0, 4.0, 0.0, "Backend", "2026-12-09 15:12", "2026-12-28 12:37", "", "2026-12-16", "2026-12-29 12:51", "", "", "2026-12-29 11:06", "", "", ""],
       [4195, "TDD - Document Service -  Análise Técnica para Proteção de Documentos em Estado Final", "Task", "Done", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 6.0, "", "Backend", "2026-12-09 15:17", "2026-12-21 10:53", "2026-12-29 13:21", "2026-12-16", "2026-12-29 13:22", "", "", "2026-12-29 13:21", "", "", ""],
       [4196, "Adequação do dfe-engine ao outbound-transport", "Task", "Done", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, 6.0, 4.0, "", "Backend", "2026-12-09 15:21", "2026-12-22 09:34", "2026-12-28 14:37", "2026-12-16", "2026-12-29 12:53", "", "", "2026-12-28 14:37", "", "", ""],
-      [4208, "Task 12 — Implantação em homolog", "Task", "Revisão Técnica", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 3271, 6.0, 16.91, 0.0, "Backend", "2026-12-10 10:32", "2026-12-11 11:55", "", "2026-12-10 10:32", "2026-12-24 14:48", "", "", "2026-12-24 14:47", "", "", ""],
+      [4208, "Task 12 — Implantação em homolog", "Task", "Revisão Técnica", "Guilherme Zaramella", "4TAX-OUTBOUND", "VOUT.26.12.2", 3271, 6.0, 17.49, 0.0, "Backend", "2026-12-10 10:32", "2026-12-11 11:55", "", "2026-12-10 10:32", "2026-12-29 21:58", "", "", "2026-12-24 14:47", "", "", ""],
       [4218, "DRT-01 · [NT 2026.010] DANFE: valores comerciais com IBS, CBS e IS", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 3.0, 4.25, 0.0, "Backend", "2026-12-11 09:40", "2026-12-16 11:02", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 08:45", "", "", ""],
       [4219, "DANFE: monofásico", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 2.0, 3.5, 0.0, "Backend", "2026-12-11 09:40", "2026-12-17 08:53", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 09:10", "", "", ""],
       [4220, "DRT-03 · [NT 2026.010] DANFE: IS Ad Rem no item", "Task", "Revisão Técnica", "Walter Maia", "4TAX-OUTBOUND", "VOUT.26.12.2", 4161, 1.0, 3.67, 0.0, "Backend", "2026-12-11 09:41", "2026-12-17 09:11", "", "2026-12-16", "2026-12-22 22:01", "", "", "2026-12-17 09:32", "", "", ""],
