@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T16:20:07-03:00",
+  "atualizado_em": "2026-12-30T17:03:31-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -362,7 +362,7 @@
       [4462, "[nfse-service] tpEmit da DPS Nacional vem de rps.identificacao (1 quando ausente) para viabilizar cMotivoEmisTI", "Task", "Removed", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4344, "", "", "", "Backend", "2026-12-19 18:19", "2026-12-19 20:14", "", "2026-12-19", "2026-12-22 22:01", "", "", "2026-12-19 21:31", "", "", ""],
       [4463, "[document-service/nfse-service] Subir @orbitspot/outbound-types após publicação do enxoval#410 (cMotivoEmisTI, chNFSeRej, débito/crédito, encapsulamento)", "Task", "Done", "Caio Felix", "4TAX-OUTBOUND", "VOUT.26.12.2", 4344, "", "", "", "Backend", "2026-12-19 20:02", "2026-12-19 21:08", "2026-12-21 10:43", "2026-12-19", "2026-12-22 22:01", "", "", "2026-12-21 10:43", "", "", ""],
       [4478, "[DCe] Implementar Consulta protocolo", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 864, "", "", "", "", "2026-12-21 09:42", "2026-12-21 09:54", "", "2026-12-21", "2026-12-21 09:54", "", "", "2026-12-21 09:54", "", "", ""],
-      [4479, "Implementar Consulta protocolo", "Task", "Revisão Técnica", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 4478, 8.0, 3.0, 0.0, "Backend", "2026-12-21 09:42", "2026-12-28 08:46", "", "2026-12-21", "2026-12-30 14:02", "", "", "2026-12-30 14:02", "", "", ""],
+      [4479, "Implementar Consulta protocolo", "Task", "Revisão Técnica", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 4478, 8.0, 3.0, 0.0, "Backend", "2026-12-21 09:42", "2026-12-28 08:46", "", "2026-12-21", "2026-12-30 16:54", "", "", "2026-12-30 14:02", "", "", ""],
       [4480, "[Angra dos Reis/RJ] Adequação de layout", "Product Backlog Item", "Done", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", "", "", "", "", "", "2026-12-21 09:57", "2026-12-21 10:56", "2026-12-23 16:38", "2026-12-21", "2026-12-23 16:38", "", "Deploy em Produção", "2026-12-23 16:38", "", "", ""],
       [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Done", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", "", "", "Backend", "2026-12-21 10:45", "2026-12-21 16:28", "2026-12-23 16:38", "2026-12-21", "2026-12-23 16:38", "", "", "2026-12-23 16:38", "", "", ""],
       [4553, "Correções pontuais e adicionais ao TDD", "Task", "Em andamento", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, "", "", "", "Backend", "2026-12-22 17:21", "2026-12-22 17:39", "", "2026-12-22", "2026-12-22 22:01", "", "", "2026-12-22 17:39", "", "", ""],
@@ -450,6 +450,31 @@
     "Alertas_Status": [
       ["Chave", "Status", "Observação", "Responsável", "Data"],
       ["R4|(sem responsável)", "aberto", "", "", "2026-10-23"]
+    ],
+    "Fluxo": [
+      ["ID", "Última Movimentação", "Tipo da Movimentação", "Impedido Desde", "Impedimento Retirado Em", "Motivo", "Comentário no Impedimento", "Cita Pessoa", "Cita Data", "Triagem LT Em", "Escalado Head Em", "Revisor", "Leitura"],
+      [1432, "2026-12-30 11:24", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [2562, "2026-12-28 07:37", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [2563, "2026-12-30 09:04", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [2689, "2026-11-24 09:36", "Mudança de horas", "2026-11-24 09:36", "", "", "Sim", "Sim", "Sim", "", "", "", "OK"],
+      [3100, "2026-11-10 08:50", "Mudança de horas", "2026-11-10 08:35", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
+      [3115, "2026-11-25 10:12", "Mudança de horas", "2026-11-06 10:01", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
+      [4194, "2026-12-29 11:49", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4218, "2026-12-21 12:54", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4219, "2026-12-21 13:08", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4311, "2026-12-30 08:55", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4312, "2026-12-30 11:40", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4313, "2026-12-30 13:30", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4314, "2026-12-30 11:53", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4315, "2026-12-30 11:53", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4317, "2026-12-23 16:59", "Mudança de horas", "2026-12-23 16:57", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4318, "2026-12-23 17:00", "Mudança de horas", "2026-12-23 16:57", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4319, "2026-12-23 17:00", "Mudança de horas", "2026-12-23 16:57", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4320, "2026-12-23 17:00", "Mudança de horas", "2026-12-23 16:57", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4321, "2026-12-23 16:57", "Mudança de estado", "2026-12-23 16:57", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4479, "2026-12-30 14:02", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4553, "2026-12-22 17:39", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [4560, "2026-12-24 11:13", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"]
     ]
   }
 }
