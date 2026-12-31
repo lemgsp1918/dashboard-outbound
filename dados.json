@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-31T10:29:47-03:00",
+  "atualizado_em": "2026-12-31T12:07:03-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -18,14 +18,14 @@
       ["A Fazer (qtd.)", 0, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 22, "Itens em progresso"],
       ["Concluído (qtd.)", 67, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 300.81, "Horas apontadas até o momento"],
+      ["Horas Trabalhadas", 306.81, "Horas apontadas até o momento"],
       ["Horas Planejadas", 324, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 89, "Soma automática"],
       ["% A Fazer", "0,0%", "Calculado automaticamente"],
       ["% Em Andamento", "24,7%", "Calculado automaticamente"],
       ["% Concluído", "75,3%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "92,8%", "Calculado automaticamente"]
+      ["% Horas Utilizadas", "94,7%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -55,7 +55,7 @@
       ["VOUT.26.11.1", 534, 498, 0, 37, 535, "100%"],
       ["VOUT.26.11.2", 270.5, 289.6, 0, 15, 304.6, "113%"],
       ["VOUT.26.12.1", 256, 222.24, 0, 18, 240.24, "94%"],
-      ["VOUT.26.12.2", 324, 300.81, 0, 13.5, 314.31, "97%"]
+      ["VOUT.26.12.2", 324, 306.81, 0, 13.5, 320.31, "99%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -363,7 +363,7 @@
       [4478, "[DCe] Implementar Consulta protocolo", "Product Backlog Item", "Desenvolvimento", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 864, "", "", "", "", "2026-12-21 09:42", "2026-12-21 09:54", "", "2026-12-21", "2026-12-21 09:54", "", "", "2026-12-21 09:54", "", "", ""],
       [4479, "Implementar Consulta protocolo", "Task", "Revisão Técnica", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 4478, 8.0, 3.0, 0.0, "Backend", "2026-12-21 09:42", "2026-12-28 08:46", "", "2026-12-21", "2026-12-30 16:54", "", "", "2026-12-30 14:02", "", "", ""],
       [4480, "[Angra dos Reis/RJ] Adequação de layout", "Product Backlog Item", "Done", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", "", "", "", "", "", "2026-12-21 09:57", "2026-12-21 10:56", "2026-12-23 16:38", "2026-12-21", "2026-12-23 16:38", "", "Deploy em Produção", "2026-12-23 16:38", "", "", ""],
-      [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Done", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", "", "", "Backend", "2026-12-21 10:45", "2026-12-21 16:28", "2026-12-23 16:38", "2026-12-21", "2026-12-23 16:38", "", "", "2026-12-23 16:38", "", "", ""],
+      [4482, "[Angra dos Reis/RJ] Adequação de layout", "Task", "Done", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4480, "", 6.0, "", "Backend", "2026-12-21 10:45", "2026-12-21 16:28", "2026-12-23 16:38", "2026-12-21", "2026-12-31 11:54", "", "", "2026-12-23 16:38", "", "", ""],
       [4553, "Correções pontuais e adicionais ao TDD", "Task", "Em andamento", "Luis Braga", "4TAX-OUTBOUND", "VOUT.26.12.2", 3906, "", "", "", "Backend", "2026-12-22 17:21", "2026-12-22 17:39", "", "2026-12-22", "2026-12-22 22:01", "", "", "2026-12-22 17:39", "", "", ""],
       [4555, "[Santa Bárbara d’Oeste/SP] Adequar layout SigISSWeb para IBSCBS", "Product Backlog Item", "Aguardando Validação HOM", "Milena Ciribele", "4TAX-OUTBOUND", "VOUT.26.12.2", 1152, "", "", "", "", "2026-12-22 17:57", "2026-12-22 18:04", "", "2026-12-22", "2026-12-30 12:01", "", "Deploy em Produção", "2026-12-30 12:01", "", "", ""],
       [4556, "Adequar layout SigISSWeb NFS-e para Santa Bárbara d’Oeste (IBSCBS)", "Task", "Done", "Alexandre Coelho", "4TAX-OUTBOUND", "VOUT.26.12.2", 4555, 4.0, 6.0, "", "Backend", "2026-12-22 17:58", "2026-12-23 16:21", "2026-12-30 12:01", "2026-12-22", "2026-12-30 13:39", "", "", "2026-12-30 12:01", "", "", ""],
