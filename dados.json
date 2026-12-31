@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T17:06:16-03:00",
+  "atualizado_em": "2026-12-31T10:29:47-03:00",
   "origem": "Azure DevOps (4TAX-OUTBOUND)",
   "nao_atualizados": [],
   "impedidos_desde": {"2686": "2026-10-15", "2689": "2026-10-23", "3100": "2026-11-10", "3115": "2026-11-06", "4317": "2026-12-24", "4318": "2026-12-24", "4319": "2026-12-24", "4320": "2026-12-24", "4321": "2026-12-24"},
@@ -29,15 +29,15 @@
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["2686", "[Caucaia/CE] Implementar Layout", 76],
-      ["2689", "[Caucaia/CE] Teste Técnico", 68],
-      ["3115", "Adequar Layout RT (Crixás-GO)", 54],
-      ["3100", "Adequar Layout RT (Formosa/GO)", 50],
-      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 6],
-      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 6],
-      ["4319", "[dfe-webhook-service] Primitivas de entrega", 6],
-      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 6],
-      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 6]
+      ["2686", "[Caucaia/CE] Implementar Layout", 77],
+      ["2689", "[Caucaia/CE] Teste Técnico", 69],
+      ["3115", "Adequar Layout RT (Crixás-GO)", 55],
+      ["3100", "Adequar Layout RT (Formosa/GO)", 51],
+      ["4317", "[dfe-webhook-service] Ambiente, servidor e health", 7],
+      ["4318", "[dfe-webhook-service] Módulo webhookConfig", 7],
+      ["4319", "[dfe-webhook-service] Primitivas de entrega", 7],
+      ["4320", "[dfe-webhook-service] Desdobramento por webhook", 7],
+      ["4321", "[dfe-webhook-service] Entrega e ligação aos tópicos", 7]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
@@ -84,7 +84,7 @@
       ["Impedimentos Fora da Sprint", 15],
       ["Bugs", 0],
       ["Em Refinamento", 7],
-      ["Aguardando Homologação", 129],
+      ["Aguardando Homologação", 130],
       ["Aguardando Deploy PRD", 57]
     ],
     "Indicadores de Produto": [
